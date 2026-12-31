@@ -1,0 +1,56 @@
+{
+	"bars": [
+		{
+			"id": 1,
+			"name": "LoomLine",
+			"items": [
+				{ "link": 32001 },
+				{ "link": 32002 },
+				{ "link": 32004 },
+				{ "link": 32003 }
+			]
+		}
+	],
+	"menus": [
+		{
+			"link": 32001,
+			"title": ":xliff:CommonMenuFile",
+			"items": [
+				{ "title": "Preferences...", "method": "LoomLine_OpenPrefs", "shortcutAccel": true, "shortcutKey": "," },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": ":xliff:CommonMenuItemQuit", "shortcutAccel": true, "shortcutKey": "Q", "action": "quit" }
+			]
+		},
+		{
+			"link": 32002,
+			"title": ":xliff:CommonMenuEdit",
+			"items": [
+				{ "title": ":xliff:CommonMenuItemUndo", "shortcutAccel": true, "shortcutKey": "Z", "action": "undo" },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": ":xliff:CommonMenuItemCut", "shortcutAccel": true, "shortcutKey": "X", "action": "cut" },
+				{ "title": ":xliff:CommonMenuItemCopy", "shortcutAccel": true, "shortcutKey": "C", "action": "copy" },
+				{ "title": ":xliff:CommonMenuItemPaste", "shortcutAccel": true, "shortcutKey": "V", "action": "paste" },
+				{ "title": ":xliff:CommonMenuItemClear", "action": "clear" },
+				{ "title": ":xliff:CommonMenuItemSelectAll", "shortcutAccel": true, "shortcutKey": "A", "action": "selectAll" }
+			]
+		},
+		{
+			"link": 32004,
+			"title": "LoomLine",
+			"items": [
+				{ "title": "Atelier Workbench", "method": "LoomLine_Start" },
+				{ "title": "Seed Demo Dataset", "method": "LoomLine_SeedData" },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": "Run Acceptance Tests", "method": "LoomLine_TestAll" },
+				{ "title": "Export Sample Documents", "method": "LoomLine_ExportSamples" }
+			]
+		},
+		{
+			"link": 32003,
+			"title": ":xliff:CommonMenuMode",
+			"items": [
+				{ "title": ":xliff:CommonMenuItemDesign", "action": "design" }
+			]
+		}
+	]
+}

@@ -1,0 +1,80 @@
+{
+	"tests": [
+		{
+			"name": "seed_idempotent",
+			"ok": true
+		},
+		{
+			"name": "derived_roll_balance",
+			"ok": true
+		},
+		{
+			"name": "movement_idempotency",
+			"ok": true
+		},
+		{
+			"name": "reservation_rollback_on_shortfall",
+			"ok": true
+		},
+		{
+			"name": "shade_lot_block_without_concession",
+			"ok": true
+		},
+		{
+			"name": "concession_and_cutting_plan_release",
+			"ok": true,
+			"yieldPct": 90.69
+		},
+		{
+			"name": "stage_transition_guard",
+			"ok": true
+		},
+		{
+			"name": "rework_scrap_and_dispatch_cap",
+			"ok": true
+		},
+		{
+			"name": "frozen_spec_revision_snapshot",
+			"ok": true
+		},
+		{
+			"name": "quote_conversion_and_idempotency",
+			"ok": true
+		},
+		{
+			"name": "preferences_persistence",
+			"ok": true
+		},
+		{
+			"name": "external_apis",
+			"ok": true,
+			"fxProvenance": "live",
+			"holidayProvenance": "live",
+			"climateProvenance": "live"
+		},
+		{
+			"name": "document_generation",
+			"ok": true,
+			"documents": [
+				"JT-2027-0001",
+				"QR-2027-0001",
+				"DN-2027-0001",
+				"QT-2026-0042"
+			]
+		},
+		{
+			"name": "search_and_kpis",
+			"ok": true
+		}
+	],
+	"timestamp": "2026-12-31T23:52:54.315Z",
+	"kpis": {
+		"activeOrders": 2,
+		"openConcessions": 0,
+		"openDefects": 2,
+		"availableFabricM": 69.6,
+		"avgYieldPct": 90.7,
+		"onTimeDeliveryPct": 100
+	},
+	"status": "PASS"
+}

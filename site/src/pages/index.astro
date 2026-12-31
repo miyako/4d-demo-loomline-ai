@@ -1,0 +1,203 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const img = (name: string) => `${base}/images/${name}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoomLine — Small-Batch Textile Production Control in Native 4D</title>
+    <meta name="description" content="Thread & Form's native 4D 21.3 LTS production-control desktop application for made-to-order upholstery, curtains, dye lots, cutting plans, and dispatch." />
+    <style>
+      :root {
+        --linen: #F5F0E8;
+        --paper: #FFFDFA;
+        --indigo: #1D2939;
+        --slate: #475467;
+        --terracotta: #B85C38;
+        --sage: #6E7F6E;
+        --brass: #C59B5F;
+        --border: #DDD4C6;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body { font-family: var(--sans); background: var(--linen); color: var(--indigo); line-height: 1.6; }
+      a { color: var(--terracotta); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+      header { position: sticky; top: 0; z-index: 40; background: rgba(245,240,232,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+      .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+      .brand { font-family: var(--serif); font-size: 1.25rem; color: var(--indigo); display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 10px; height: 10px; border-radius: 99px; background: var(--terracotta); box-shadow: 0 0 0 3px rgba(184,92,56,0.2); }
+      .nav-links { display: flex; gap: 22px; font-size: 0.9rem; font-weight: 500; }
+      .nav-links a { color: var(--slate); }
+      .nav-links a:hover { color: var(--indigo); text-decoration: none; }
+      .hero { position: relative; min-height: 580px; display: flex; align-items: center; overflow: hidden; background: var(--indigo); color: var(--linen); }
+      .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
+      .hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(29,41,57,0.92) 0%, rgba(29,41,57,0.72) 44%, rgba(29,41,57,0.12) 100%); }
+      .hero-inner { position: relative; z-index: 2; padding: 80px 0; max-width: 600px; }
+      .eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); font-weight: 700; margin-bottom: 16px; }
+      h1 { font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+      .hero p { margin-top: 20px; font-size: 1.08rem; color: #E8E1D5; max-width: 52ch; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .btn { display: inline-block; padding: 12px 22px; border-radius: 6px; font-size: 0.92rem; font-weight: 600; border: 1px solid transparent; }
+      .btn-primary { background: var(--terracotta); color: #fff; }
+      .btn-primary:hover { background: #9F4C2C; text-decoration: none; }
+      .btn-outline { border-color: rgba(245,240,232,0.45); color: var(--linen); }
+      .btn-outline:hover { background: rgba(255,255,255,0.08); text-decoration: none; }
+      .metrics { background: var(--paper); border-bottom: 1px solid var(--border); }
+      .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 28px 0; }
+      .metric { border-left: 3px solid var(--brass); padding-left: 16px; }
+      .metric .val { font-family: var(--serif); font-size: 1.85rem; color: var(--indigo); line-height: 1.1; }
+      .metric .lbl { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate); margin-top: 4px; }
+      section.block { padding: 80px 0; }
+      section.alt { background: var(--paper); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .sec-head { max-width: 680px; margin-bottom: 36px; }
+      .sec-num { font-family: var(--mono); font-size: 0.8rem; color: var(--terracotta); font-weight: 700; letter-spacing: 0.12em; }
+      h2 { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 400; margin-top: 8px; line-height: 1.15; }
+      .sec-head p { margin-top: 12px; color: var(--slate); }
+      .feature-img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; box-shadow: 0 12px 30px rgba(29,41,57,0.07); }
+      .stage-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 28px; }
+      .card { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+      .stage-card { border-top: 3px solid var(--sage); }
+      .stage-card.warn { border-top-color: var(--terracotta); }
+      .card .tag { font-family: var(--mono); font-size: 0.72rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.08em; }
+      .card h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; margin: 6px 0 8px; }
+      .card p { font-size: 0.86rem; color: var(--slate); }
+      .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+      .callout { padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.92rem; }
+      .callout-alert { background: #FBF1EC; border-left: 4px solid var(--terracotta); }
+      .callout-ok { background: #EEF2EE; border-left: 4px solid var(--sage); }
+      .callout strong { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+      .callout-alert strong { color: var(--terracotta); }
+      .callout-ok strong { color: var(--sage); }
+      code { font-family: var(--mono); font-size: 0.84em; background: rgba(29,41,57,0.06); padding: 2px 5px; border-radius: 4px; }
+      .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+      .arch-grid ul { padding-left: 18px; font-size: 0.88rem; color: var(--slate); margin-top: 8px; }
+      .arch-grid li { margin-bottom: 6px; }
+      .palette { display: flex; gap: 10px; margin-top: 14px; padding-bottom: 18px; }
+      .swatch { flex: 1; height: 42px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.08); }
+      .swatch span { display: block; font-family: var(--mono); font-size: 0.65rem; color: var(--slate); margin-top: 46px; text-align: center; }
+      footer { background: var(--indigo); color: #D0D5DD; padding: 40px 0; font-size: 0.86rem; }
+      .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+      .foot-row a { color: var(--brass); }
+      @media (max-width: 960px) { .metrics-grid, .arch-grid { grid-template-columns: repeat(2, 1fr); } .stage-grid { grid-template-columns: repeat(2, 1fr); } .split { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) { .metrics-grid, .arch-grid, .stage-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a href="#top" class="brand"><span class="brand-dot"></span>LoomLine</a>
+        <nav class="nav-links">
+          <a href="#workflow">Workflow</a>
+          <a href="#dye-lots">Dye-Lot Scenario</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#docs">Documents</a>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <img class="hero-bg" src={img('loomline-hero.png')} alt="Sunlit textile atelier with linen, indigo, terracotta, and sage fabric rolls" />
+        <div class="hero-scrim"></div>
+        <div class="wrap">
+          <div class="hero-inner">
+            <div class="eyebrow">Thread &amp; Form &bull; Native 4D 21.3 LTS</div>
+            <h1>LoomLine</h1>
+            <p>Small-batch textile production control connecting customer specifications, roll ledgers, dye-lot governance, cutting plans, quality inspections, and sealed dispatch.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#dye-lots">Explore Dye-Lot Scenario</a>
+              <a class="btn btn-outline" href="#architecture">Architecture &amp; Tests</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="metrics">
+        <div class="wrap metrics-grid">
+          <div class="metric"><div class="val">21 Tables</div><div class="lbl">DTD-Valid 4D Catalog</div></div>
+          <div class="metric"><div class="val">14 / 14 Pass</div><div class="lbl">tool4d Acceptance Suite</div></div>
+          <div class="metric"><div class="val">3 Live APIs</div><div class="lbl">Frankfurter &bull; Nager &bull; Meteo</div></div>
+          <div class="metric"><div class="val">90.7%</div><div class="lbl">Verified Demo Cut Yield</div></div>
+        </div>
+      </section>
+      <section class="block" id="workflow">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="sec-num">01 / END-TO-END FLOW</div>
+            <h2>From Yarn Cone to Sealed Dispatch</h2>
+            <p>Every stage in Thread &amp; Form's workshop is backed by ORDA entity classes, transactional guards, and immutable ledger records — never editable stock balances.</p>
+          </div>
+          <img class="feature-img" src={img('loomline-flow.png')} alt="5-stage isometric textile production flow" />
+          <div class="stage-grid">
+            <article class="card stage-card"><div class="tag">01 / Spec</div><h3>Frozen Revisions</h3><p>Quotes convert into production orders pinned to immutable spec revisions and snapshots.</p></article>
+            <article class="card stage-card"><div class="tag">02 / Stock</div><h3>Roll Ledger</h3><p>Available metres derive dynamically from <code>RollMovements</code> minus active reservations.</p></article>
+            <article class="card stage-card warn"><div class="tag">03 / Cut</div><h3>Shade Gate</h3><p>Cutting plans calculate yield, offcut, and waste while blocking unapproved lot mixing.</p></article>
+            <article class="card stage-card"><div class="tag">04 / Quality</div><h3>Rework &amp; Scrap</h3><p>Stage transitions require mandatory checks; rework and scrap are tracked separately.</p></article>
+            <article class="card stage-card"><div class="tag">05 / Ship</div><h3>Dispatch Cap</h3><p>Dispatch notes strictly enforce accepted finished quantity and archive PDF snapshots.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="block alt" id="dye-lots">
+        <div class="wrap split">
+          <div><img class="feature-img" src={img('loomline-dye-lots.png')} alt="Three woven indigo-slate swatches showing subtle shade variation beside brass shears" /></div>
+          <div>
+            <div class="sec-head" style="margin-bottom:16px;">
+              <div class="sec-num">02 / SIGNATURE SCENARIO</div>
+              <h2>Curtain Short Roll &amp; Dye-Lot Concession</h2>
+              <p>Order <code>WO-2026-0104</code> for Harbour House Hotel requires <strong>18.5 m net</strong> (20.4 m gross) of <em>Indigo Slate Linen</em> on frozen spec <code>CUR-SLATE-320-R2</code>.</p>
+            </div>
+            <div class="callout callout-alert">
+              <strong>Blocked Without Authorisation</strong>
+              <code>ROLL-IS-001</code> (<code>LOT-IS-26A</code>) holds only 14.0 m — a 6.4 m shortfall. Pairing it with <code>ROLL-IS-007</code> (<code>LOT-IS-26B</code>, &Delta;E 1.8 warm shift) fails with <code>shade_lot_mismatch</code>.
+            </div>
+            <div class="callout callout-ok">
+              <strong>Concession Approved &amp; Plan Released</strong>
+              Quality approves <code>CON-2026-0001</code> for rear return pleats. Releasing <code>CP-0104-V1</code> reserves 12.0 m + 8.4 m atomically at <strong>90.7% yield</strong> and stamps Job Traveller <code>JT-2027-0001</code>.
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="architecture">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="sec-num">03 / NATIVE 4D ARCHITECTURE</div>
+            <h2>Built for Reliability, Without Plugins or Web Bloat</h2>
+            <p>A pure native 4D 21.3 LTS project (<code>compatibilityVersion: 2130</code>) separating catalog, ORDA entity classes, transactional domain services, external API client, and document generation.</p>
+          </div>
+          <img class="feature-img" src={img('loomline-desk.png')} alt="Oak planning desk with terracotta wool, sage linen, bouclé swatch, T-square, and brass ruler" />
+          <div class="arch-grid">
+            <div class="card"><h3>Domain &amp; Data</h3><ul><li>21 tables, 27 relations, 65 indexes (DTD valid)</li><li>Optimistic locking + atomic transactions</li><li>Idempotency keys on movements, quotes &amp; dispatches</li><li>Restart persistence verified via <code>tool4d</code></li></ul></div>
+            <div class="card"><h3>Live Public APIs</h3><ul><li><strong>Frankfurter:</strong> live FX rates for international quotes</li><li><strong>Nager.Date:</strong> holiday-adjusted working-day lead times</li><li><strong>Open-Meteo:</strong> workshop humidity &amp; temperature</li><li>Full cache, provenance &amp; offline fallback</li></ul></div>
+            <div class="card"><h3>Atelier Design System</h3><p style="margin-top:8px;">Light/dark CSS media queries with preferences stored outside business data. Fixed high-contrast print styling.</p><div class="palette"><div class="swatch" style="background:#F5F0E8"><span>#F5F0E8</span></div><div class="swatch" style="background:#1D2939"><span>#1D2939</span></div><div class="swatch" style="background:#B85C38"><span>#B85C38</span></div><div class="swatch" style="background:#6E7F6E"><span>#6E7F6E</span></div><div class="swatch" style="background:#C59B5F"><span>#C59B5F</span></div></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="block alt" id="docs">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="sec-num">04 / DELIVERABLES</div>
+            <h2>Numbered Snapshots, Brochure &amp; Docs</h2>
+            <p>All four core business documents are generated from real persisted ORDA records, numbered sequentially, and archived as printable PDFs alongside the 4-page brochure.</p>
+          </div>
+          <div class="metrics-grid">
+            <div class="card"><div class="tag">JT-2027-0001</div><h3>Job Traveller</h3><p>Frozen spec R2, cutting lines, concession stamp, op sign-offs.</p></div>
+            <div class="card"><div class="tag">QR-2027-0001</div><h3>Quality Record</h3><p>Separate rework &amp; scrap accounting with accepted qty.</p></div>
+            <div class="card"><div class="tag">DN-2027-0001</div><h3>Dispatch Note</h3><p>Partial dispatch verified inside accepted finished cap.</p></div>
+            <div class="card"><div class="tag">QT-2026-0042</div><h3>Customer Quote</h3><p>EUR FX conversion &amp; holiday-adjusted lead time.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot-row">
+        <span>LoomLine &mdash; Thread &amp; Form &bull; Native 4D 21.3 LTS Showcase</span>
+        <span>Source &amp; PDF brochure in repository &bull; <a href="#top">Back to top &uarr;</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

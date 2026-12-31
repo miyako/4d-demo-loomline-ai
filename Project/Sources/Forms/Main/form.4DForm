@@ -1,0 +1,299 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"windowMinWidth": 1024,
+	"windowMinHeight": 680,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": ["onLoad", "onUnload"],
+	"windowTitle": "LoomLine — Atelier Workbench",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"bgCanvas": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1240,
+					"height": 760,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"class": "surface-canvas"
+				},
+				"navRail": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 210,
+					"height": 760,
+					"sizingY": "grow",
+					"class": "surface-rail"
+				},
+				"brandTitle": {
+					"type": "text",
+					"left": 20,
+					"top": 24,
+					"width": 170,
+					"height": 28,
+					"text": "LoomLine",
+					"class": "rail-text"
+				},
+				"brandSub": {
+					"type": "text",
+					"left": 20,
+					"top": 52,
+					"width": 170,
+					"height": 18,
+					"text": "Thread & Form Studio",
+					"class": "muted-text"
+				},
+				"btnRefresh": {
+					"type": "button",
+					"left": 20,
+					"top": 100,
+					"width": 170,
+					"height": 28,
+					"text": "Refresh Workbench",
+					"class": "btn-primary",
+					"method": "ObjectMethods/btnRefresh.4dm",
+					"events": ["onClick"]
+				},
+				"btnExportDocs": {
+					"type": "button",
+					"left": 20,
+					"top": 140,
+					"width": 170,
+					"height": 28,
+					"text": "Export Documents",
+					"class": "btn-secondary",
+					"method": "ObjectMethods/btnExportDocs.4dm",
+					"events": ["onClick"]
+				}
+			}
+		},
+		{
+			"objects": {
+				"lblHeading": {
+					"type": "text",
+					"left": 236,
+					"top": 24,
+					"width": 520,
+					"height": 30,
+					"text": "Order Book & Production Control",
+					"class": "heading"
+				},
+				"cardActive": {
+					"type": "rectangle",
+					"left": 236,
+					"top": 68,
+					"width": 180,
+					"height": 74,
+					"class": "surface-card"
+				},
+				"kpiActiveLabel": {
+					"type": "text",
+					"left": 252,
+					"top": 80,
+					"width": 148,
+					"height": 16,
+					"text": "ACTIVE ORDERS",
+					"class": "kpi-label"
+				},
+				"kpiActiveVal": {
+					"type": "input",
+					"left": 252,
+					"top": 100,
+					"width": 148,
+					"height": 30,
+					"dataSource": "Form.kpis.activeOrders",
+					"enterable": false,
+					"class": "kpi-value"
+				},
+				"cardFabric": {
+					"type": "rectangle",
+					"left": 430,
+					"top": 68,
+					"width": 180,
+					"height": 74,
+					"class": "surface-card"
+				},
+				"kpiFabricLabel": {
+					"type": "text",
+					"left": 446,
+					"top": 80,
+					"width": 148,
+					"height": 16,
+					"text": "AVAILABLE FABRIC (M)",
+					"class": "kpi-label"
+				},
+				"kpiFabricVal": {
+					"type": "input",
+					"left": 446,
+					"top": 100,
+					"width": 148,
+					"height": 30,
+					"dataSource": "Form.kpis.availableFabricM",
+					"enterable": false,
+					"class": "kpi-value"
+				},
+				"cardYield": {
+					"type": "rectangle",
+					"left": 624,
+					"top": 68,
+					"width": 180,
+					"height": 74,
+					"class": "surface-card"
+				},
+				"kpiYieldLabel": {
+					"type": "text",
+					"left": 640,
+					"top": 80,
+					"width": 148,
+					"height": 16,
+					"text": "AVG CUTTING YIELD (%)",
+					"class": "kpi-label"
+				},
+				"kpiYieldVal": {
+					"type": "input",
+					"left": 640,
+					"top": 100,
+					"width": 148,
+					"height": 30,
+					"dataSource": "Form.kpis.avgYieldPct",
+					"enterable": false,
+					"class": "kpi-value"
+				},
+				"cardOtd": {
+					"type": "rectangle",
+					"left": 818,
+					"top": 68,
+					"width": 180,
+					"height": 74,
+					"class": "surface-card"
+				},
+				"kpiOtdLabel": {
+					"type": "text",
+					"left": 834,
+					"top": 80,
+					"width": 148,
+					"height": 16,
+					"text": "ON-TIME DELIVERY (%)",
+					"class": "kpi-label"
+				},
+				"kpiOtdVal": {
+					"type": "input",
+					"left": 834,
+					"top": 100,
+					"width": 148,
+					"height": 30,
+					"dataSource": "Form.kpis.onTimeDeliveryPct",
+					"enterable": false,
+					"class": "kpi-value"
+				},
+				"lbOrders": {
+					"type": "listbox",
+					"left": 236,
+					"top": 166,
+					"width": 650,
+					"height": 540,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.orders",
+					"currentItemSource": "Form.selectedOrder",
+					"resizingMode": "legacy",
+					"rowHeight": "30px",
+					"verticalAlign": "middle",
+					"class": "loom-list",
+					"columns": [
+						{
+							"name": "colOrderNo",
+							"dataSource": "This.orderNumber",
+							"width": 140,
+							"minWidth": 110,
+							"truncateMode": "none",
+							"header": { "name": "hdrOrderNo", "text": "Order #" },
+							"footer": { "name": "ftrOrderNo", "truncateMode": "none" }
+						},
+						{
+							"name": "colCustomer",
+							"dataSource": "This.customer.companyName",
+							"width": 200,
+							"minWidth": 120,
+							"truncateMode": "none",
+							"header": { "name": "hdrCustomer", "text": "Customer" },
+							"footer": { "name": "ftrCustomer", "truncateMode": "none" }
+						},
+						{
+							"name": "colStage",
+							"dataSource": "This.orderStage",
+							"width": 110,
+							"minWidth": 80,
+							"truncateMode": "none",
+							"header": { "name": "hdrStage", "text": "Stage" },
+							"footer": { "name": "ftrStage", "truncateMode": "none" }
+						},
+						{
+							"name": "colDue",
+							"dataSource": "This.dueOn",
+							"width": 100,
+							"minWidth": 80,
+							"truncateMode": "none",
+							"header": { "name": "hdrDue", "text": "Due Date" },
+							"footer": { "name": "ftrDue", "truncateMode": "none" }
+						},
+						{
+							"name": "colQty",
+							"dataSource": "This.orderedQty",
+							"width": 80,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"header": { "name": "hdrQty", "text": "Qty" },
+							"footer": { "name": "ftrQty", "truncateMode": "none" }
+						}
+					]
+				},
+				"inspectorCard": {
+					"type": "rectangle",
+					"left": 906,
+					"top": 166,
+					"width": 310,
+					"height": 540,
+					"sizingX": "move",
+					"sizingY": "grow",
+					"class": "surface-card"
+				},
+				"inspectorTitle": {
+					"type": "text",
+					"left": 924,
+					"top": 184,
+					"width": 274,
+					"height": 22,
+					"text": "Order Inspector",
+					"sizingX": "move",
+					"class": "subheading"
+				},
+				"inspectorNotes": {
+					"type": "input",
+					"left": 924,
+					"top": 216,
+					"width": 274,
+					"height": 180,
+					"dataSource": "Form.selectedOrder.notes",
+					"enterable": false,
+					"multiline": "yes",
+					"sizingX": "move",
+					"class": "body-text"
+				}
+			}
+		}
+	]
+}

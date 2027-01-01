@@ -14,8 +14,18 @@
 - **Stage Guards, Rework & Scrap:** Enforces mandatory preceding operations, records rework and scrap separately with reason codes, and caps dispatch at accepted finished quantity.
 - **Live External Public APIs (Validated & Cached):** Real HTTP requests via `4D.HTTPRequest` to **Frankfurter** (FX conversion), **Nager.Date** (holiday-adjusted working-day lead times), and **Open-Meteo** (atelier humidity & temperature), with `ExternalCache` provenance and safe offline fallback.
 - **Numbered Document Snapshots & PDFs:** Generates and archives `QT-2026-0042` (Quotation), `JT-2027-0001` (Job Traveller), `QR-2027-0001` (Quality Record), and `DN-2027-0001` (Dispatch Note) in `docs/samples/`.
-- **Printable Brochure & Featured Astro Site:** 4-page A4 landscape brochure (`docs/loomline-brochure.pdf`) and static Astro editorial site (`site/`) with GitHub Pages workflow (`.github/workflows/pages.yml`).
+- **Printable Brochure & Featured Astro Site:** 5-page A4 landscape brochure (`docs/loomline-brochure.pdf`) and static Astro editorial site (`site/`) with GitHub Pages workflow (`.github/workflows/pages.yml`), live at [https://miyako.github.io/4d-demo-loomline-ai/](https://miyako.github.io/4d-demo-loomline-ai/).
 - **Appearance & Preferences:** Light/dark `@media (prefers-color-scheme)` rules in `Project/Sources/styleSheets.css` with preferences persisted outside business data (`loomline_prefs.json`).
+
+## Screenshots (Real 4D 21.3 LTS Runtime)
+
+Captured directly from running **`4D.app` 21.3 LTS (build `21.100719`)** via `dialog_screenshot` (`DIALOG` + `CALL FORM` + `FORM SCREENSHOT`) against the seeded ORDA database:
+
+| Light Appearance | Dark Appearance |
+| :---: | :---: |
+| ![LoomLine Atelier Workbench light mode](site/public/images/loomline-app-light.png) | ![LoomLine Atelier Workbench dark mode](site/public/images/loomline-app-dark.png) |
+
+Document PDF previews (`pdftoppm -png -r 160` renders of the `docs/samples/*.pdf` files) are also displayed on the featured site and brochure: [`JT-2027-0001`](site/public/images/doc-jt-2027-0001.png) · [`QR-2027-0001`](site/public/images/doc-qr-2027-0001.png) · [`DN-2027-0001`](site/public/images/doc-dn-2027-0001.png) · [`QT-2026-0042`](site/public/images/doc-qt-2026-0042.png).
 
 ## Quick Start & Launch
 

@@ -56,6 +56,16 @@
   .panel ul { font-family: -apple-system, sans-serif; font-size: 8.2pt; color: #344054; padding-left: 4mm; line-height: 1.55; }
   .swatches { display: flex; gap: 3mm; margin-top: 4mm; }
   .sw { flex: 1; height: 10mm; border-radius: 1.5mm; border: 1px solid rgba(0,0,0,0.08); }
+  .shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 1mm; }
+  .shot-frame { background: #FFFDFA; border: 1px solid #DDD4C6; border-radius: 3mm; overflow: hidden; }
+  .shot-frame img { width: 100%; height: 78mm; object-fit: contain; background: #1D2939; display: block; border-bottom: 1px solid #DDD4C6; }
+  .shot-frame.light img { background: #F5F0E8; }
+  .shot-frame .cap { padding: 2.5mm 4mm; font-family: -apple-system, sans-serif; font-size: 7.8pt; color: #4A5568; display: flex; justify-content: space-between; align-items: center; }
+  .shot-frame .cap strong { color: #1D2939; }
+  .doc-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin-top: 5mm; }
+  .doc-mini { background: #FFFDFA; border: 1px solid #DDD4C6; border-radius: 2mm; overflow: hidden; text-align: center; }
+  .doc-mini img { width: 100%; height: 48mm; object-fit: contain; background: #FFFFFF; padding: 1.5mm; display: block; border-bottom: 1px solid #DDD4C6; }
+  .doc-mini span { display: block; padding: 1.6mm 2mm; font-family: ui-monospace, monospace; font-size: 7pt; color: #1D2939; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -116,7 +126,7 @@
       </div>
       <div class="footer-bar">
         <span>LoomLine &mdash; Native 4D Production Control for Thread &amp; Form</span>
-        <span>Page 2 of 4</span>
+        <span>Page 2 of 5</span>
       </div>
     </div>
   </section>
@@ -151,17 +161,47 @@
       </div>
       <div class="footer-bar">
         <span>Verified via tool4d 21.3 LTS &bull; Real ORDA transactions &amp; restart persistence</span>
-        <span>Page 3 of 4</span>
+        <span>Page 3 of 5</span>
       </div>
     </div>
   </section>
 
-  <!-- Page 4: Architecture, Integrations & Palette -->
+  <!-- Page 4: Real 4D Runtime Screenshots & Document Previews -->
+  <section class="sheet">
+    <div class="pad">
+      <div class="spread-hdr">
+        <h2>Live 4D 21.3 LTS Screenshots &amp; Generated Documents</h2>
+        <span class="num">03 / RUNTIME EVIDENCE</span>
+      </div>
+      <div class="shot-pair">
+        <div class="shot-frame light">
+          <img src="../site/public/images/loomline-app-light.png" alt="LoomLine Main form running natively in 4D 21.3 LTS light mode">
+          <div class="cap"><span><strong>Atelier Workbench &mdash; Light</strong> (4D.app runtime)</span><span>WO-2026-0104</span></div>
+        </div>
+        <div class="shot-frame">
+          <img src="../site/public/images/loomline-app-dark.png" alt="LoomLine Main form running natively in 4D 21.3 LTS dark mode">
+          <div class="cap"><span><strong>Atelier Workbench &mdash; Dark</strong> (4D.app runtime)</span><span>prefers-color-scheme</span></div>
+        </div>
+      </div>
+      <div class="doc-strip">
+        <div class="doc-mini"><img src="../site/public/images/doc-jt-2027-0001.png" alt="Job Traveller JT-2027-0001"><span>JT-2027-0001 &bull; Job Traveller</span></div>
+        <div class="doc-mini"><img src="../site/public/images/doc-qr-2027-0001.png" alt="Quality Record QR-2027-0001"><span>QR-2027-0001 &bull; Quality Record</span></div>
+        <div class="doc-mini"><img src="../site/public/images/doc-dn-2027-0001.png" alt="Dispatch Note DN-2027-0001"><span>DN-2027-0001 &bull; Dispatch Note</span></div>
+        <div class="doc-mini"><img src="../site/public/images/doc-qt-2026-0042.png" alt="Quotation QT-2026-0042"><span>QT-2026-0042 &bull; Quotation</span></div>
+      </div>
+      <div class="footer-bar">
+        <span>Captured directly from running 4D 21.3 LTS (build 21.100719) via DIALOG + FORM SCREENSHOT</span>
+        <span>Page 4 of 5</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 5: Architecture, Integrations & Palette -->
   <section class="sheet">
     <div class="pad">
       <div class="spread-hdr">
         <h2>Native 4D Architecture &amp; External Intelligence</h2>
-        <span class="num">03 / ENGINEERING</span>
+        <span class="num">04 / ENGINEERING</span>
       </div>
       <img class="desk-img" src="../site/public/images/loomline-desk.png" alt="Thread & Form oak planning desk">
       <div class="grid-3">
@@ -203,7 +243,7 @@
       </div>
       <div class="footer-bar">
         <span>Thread &amp; Form &bull; Built natively in 4D 21.3 LTS</span>
-        <span>Page 4 of 4</span>
+        <span>Page 5 of 5</span>
       </div>
     </div>
   </section>

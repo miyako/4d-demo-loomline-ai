@@ -79,14 +79,28 @@ const img = (name: string) => `${base}/images/${name}`;
       .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
       .arch-grid ul { padding-left: 18px; font-size: 0.88rem; color: var(--slate); margin-top: 8px; }
       .arch-grid li { margin-bottom: 6px; }
+      .shot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 12px; }
+      .shot-card { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 26px rgba(29,41,57,0.07); }
+      .shot-card img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
+      .shot-cap { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--slate); }
+      .shot-cap strong { color: var(--indigo); font-size: 0.86rem; }
+      .shot-badge { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 7px; border-radius: 4px; background: rgba(110,127,110,0.14); color: var(--sage); font-weight: 700; white-space: nowrap; }
+      .doc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 16px; }
+      .doc-card { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+      .doc-thumb { background: #EFEAE1; padding: 12px; border-bottom: 1px solid var(--border); }
+      .doc-thumb img { width: 100%; display: block; border-radius: 3px; box-shadow: 0 4px 12px rgba(29,41,57,0.12); }
+      .doc-body { padding: 14px 16px; }
+      .doc-body .tag { font-family: var(--mono); font-size: 0.72rem; color: var(--terracotta); font-weight: 700; letter-spacing: 0.06em; }
+      .doc-body h3 { font-family: var(--serif); font-size: 1.04rem; margin: 4px 0 6px; }
+      .doc-body p { font-size: 0.82rem; color: var(--slate); }
       .palette { display: flex; gap: 10px; margin-top: 14px; padding-bottom: 18px; }
       .swatch { flex: 1; height: 42px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.08); }
       .swatch span { display: block; font-family: var(--mono); font-size: 0.65rem; color: var(--slate); margin-top: 46px; text-align: center; }
       footer { background: var(--indigo); color: #D0D5DD; padding: 40px 0; font-size: 0.86rem; }
       .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
       .foot-row a { color: var(--brass); }
-      @media (max-width: 960px) { .metrics-grid, .arch-grid { grid-template-columns: repeat(2, 1fr); } .stage-grid { grid-template-columns: repeat(2, 1fr); } .split { grid-template-columns: 1fr; } }
-      @media (max-width: 560px) { .metrics-grid, .arch-grid, .stage-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+      @media (max-width: 960px) { .metrics-grid, .arch-grid, .doc-grid { grid-template-columns: repeat(2, 1fr); } .stage-grid { grid-template-columns: repeat(2, 1fr); } .split, .shot-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) { .metrics-grid, .arch-grid, .stage-grid, .doc-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
     </style>
   </head>
   <body>
@@ -96,6 +110,7 @@ const img = (name: string) => `${base}/images/${name}`;
         <nav class="nav-links">
           <a href="#workflow">Workflow</a>
           <a href="#dye-lots">Dye-Lot Scenario</a>
+          <a href="#screenshots">Screenshots</a>
           <a href="#architecture">Architecture</a>
           <a href="#docs">Documents</a>
         </nav>
@@ -162,10 +177,35 @@ const img = (name: string) => `${base}/images/${name}`;
           </div>
         </div>
       </section>
-      <section class="block" id="architecture">
+      <section class="block" id="screenshots">
         <div class="wrap">
           <div class="sec-head">
-            <div class="sec-num">03 / NATIVE 4D ARCHITECTURE</div>
+            <div class="sec-num">03 / NATIVE DESKTOP RUNTIME</div>
+            <h2>Real 4D 21.3 LTS Application Screenshots</h2>
+            <p>Captured directly from running <code>4D.app</code> (build <code>21.100719</code>) against the seeded ORDA database via <code>DIALOG</code> + <code>FORM SCREENSHOT</code> — showing live KPIs, persisted orders, and the <code>WO-2026-0104</code> Order Inspector in both light and dark appearances.</p>
+          </div>
+          <div class="shot-grid">
+            <figure class="shot-card">
+              <img src={img('loomline-app-light.png')} alt="LoomLine Atelier Workbench running natively in 4D 21.3 LTS light appearance" />
+              <figcaption class="shot-cap">
+                <div><strong>Atelier Workbench — Light</strong><br />Linen ground, live KPIs &amp; <code>WO-2026-0104</code> inspector</div>
+                <span class="shot-badge">4D Runtime</span>
+              </figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src={img('loomline-app-dark.png')} alt="LoomLine Atelier Workbench running natively in 4D 21.3 LTS dark appearance" />
+              <figcaption class="shot-cap">
+                <div><strong>Atelier Workbench — Dark</strong><br />Automatic <code>prefers-color-scheme: dark</code> stylesheet</div>
+                <span class="shot-badge">4D Runtime</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="block alt" id="architecture">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="sec-num">04 / NATIVE 4D ARCHITECTURE</div>
             <h2>Built for Reliability, Without Plugins or Web Bloat</h2>
             <p>A pure native 4D 21.3 LTS project (<code>compatibilityVersion: 2130</code>) separating catalog, ORDA entity classes, transactional domain services, external API client, and document generation.</p>
           </div>
@@ -177,18 +217,18 @@ const img = (name: string) => `${base}/images/${name}`;
           </div>
         </div>
       </section>
-      <section class="block alt" id="docs">
+      <section class="block" id="docs">
         <div class="wrap">
           <div class="sec-head">
-            <div class="sec-num">04 / DELIVERABLES</div>
+            <div class="sec-num">05 / DELIVERABLES</div>
             <h2>Numbered Snapshots, Brochure &amp; Docs</h2>
-            <p>All four core business documents are generated from real persisted ORDA records, numbered sequentially, and archived as printable PDFs alongside the 4-page brochure.</p>
+            <p>All four core business documents are generated from real persisted ORDA records, numbered sequentially, and archived as printable PDFs alongside the 5-page brochure.</p>
           </div>
-          <div class="metrics-grid">
-            <div class="card"><div class="tag">JT-2027-0001</div><h3>Job Traveller</h3><p>Frozen spec R2, cutting lines, concession stamp, op sign-offs.</p></div>
-            <div class="card"><div class="tag">QR-2027-0001</div><h3>Quality Record</h3><p>Separate rework &amp; scrap accounting with accepted qty.</p></div>
-            <div class="card"><div class="tag">DN-2027-0001</div><h3>Dispatch Note</h3><p>Partial dispatch verified inside accepted finished cap.</p></div>
-            <div class="card"><div class="tag">QT-2026-0042</div><h3>Customer Quote</h3><p>EUR FX conversion &amp; holiday-adjusted lead time.</p></div>
+          <div class="doc-grid">
+            <article class="doc-card"><div class="doc-thumb"><img src={img('doc-jt-2027-0001.png')} alt="Job Traveller JT-2027-0001 PDF preview" /></div><div class="doc-body"><div class="tag">JT-2027-0001</div><h3>Job Traveller</h3><p>Frozen spec R2, cutting lines, concession stamp, op sign-offs.</p></div></article>
+            <article class="doc-card"><div class="doc-thumb"><img src={img('doc-qr-2027-0001.png')} alt="Quality Record QR-2027-0001 PDF preview" /></div><div class="doc-body"><div class="tag">QR-2027-0001</div><h3>Quality Record</h3><p>Separate rework &amp; scrap accounting with accepted qty.</p></div></article>
+            <article class="doc-card"><div class="doc-thumb"><img src={img('doc-dn-2027-0001.png')} alt="Dispatch Note DN-2027-0001 PDF preview" /></div><div class="doc-body"><div class="tag">DN-2027-0001</div><h3>Dispatch Note</h3><p>Partial dispatch verified inside accepted finished cap.</p></div></article>
+            <article class="doc-card"><div class="doc-thumb"><img src={img('doc-qt-2026-0042.png')} alt="Customer Quotation QT-2026-0042 PDF preview" /></div><div class="doc-body"><div class="tag">QT-2026-0042</div><h3>Customer Quote</h3><p>EUR FX conversion &amp; holiday-adjusted lead time.</p></div></article>
           </div>
         </div>
       </section>

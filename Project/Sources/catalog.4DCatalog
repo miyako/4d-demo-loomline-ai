@@ -1,958 +1,958 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
 <base name="LoomLine" uuid="B0000000000000000000000000000000" collation_locale="en-gb">
-  <schema name="DEFAULT_SCHEMA"/>
-  <table name="Customers" uuid="A0010000000000000000000000000000" id="1">
-    <field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="customerCode" uuid="F0010002000000000000000000000000" type="10" limiting_length="40" unique="true" not_null="true" id="2"/>
-    <field name="companyName" uuid="F0010003000000000000000000000000" type="10" limiting_length="160" not_null="true" id="3"/>
-    <field name="contactName" uuid="F0010004000000000000000000000000" type="10" limiting_length="120" id="4"/>
-    <field name="email" uuid="F0010005000000000000000000000000" type="10" limiting_length="160" id="5"/>
-    <field name="countryCode" uuid="F0010006000000000000000000000000" type="10" limiting_length="8" id="6"/>
-    <field name="currencyCode" uuid="F0010007000000000000000000000000" type="10" limiting_length="8" id="7"/>
-    <field name="addressText" uuid="F0010008000000000000000000000000" type="14" id="8"/>
-    <field name="notes" uuid="F0010009000000000000000000000000" type="14" id="9"/>
-    <primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
-  </table>
-  <table name="Products" uuid="A0020000000000000000000000000000" id="2">
-    <field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="sku" uuid="F0020002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
-    <field name="title" uuid="F0020003000000000000000000000000" type="10" limiting_length="160" not_null="true" id="3"/>
-    <field name="category" uuid="F0020004000000000000000000000000" type="10" limiting_length="48" id="4"/>
-    <field name="fabricFamily" uuid="F0020005000000000000000000000000" type="10" limiting_length="64" id="5"/>
-    <field name="defaultWidthCm" uuid="F0020006000000000000000000000000" type="6" id="6"/>
-    <field name="defaultCurrency" uuid="F0020007000000000000000000000000" type="10" limiting_length="8" id="7"/>
-    <field name="labourRatePerHr" uuid="F0020008000000000000000000000000" type="6" id="8"/>
-    <field name="isActive" uuid="F0020009000000000000000000000000" type="1" id="9"/>
-    <field name="latestRevNum" uuid="F0020010000000000000000000000000" type="4" id="10"/>
-    <primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
-  </table>
-  <table name="SpecRevisions" uuid="A0030000000000000000000000000000" id="3">
-    <field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="productID" uuid="F0030002000000000000000000000000" type="4" not_null="true" id="2"/>
-    <field name="revNumber" uuid="F0030003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="revCode" uuid="F0030004000000000000000000000000" type="10" limiting_length="64" unique="true" not_null="true" id="4"/>
-    <field name="widthCm" uuid="F0030005000000000000000000000000" type="6" id="5"/>
-    <field name="dropCm" uuid="F0030006000000000000000000000000" type="6" id="6"/>
-    <field name="patternRepeatCm" uuid="F0030007000000000000000000000000" type="6" id="7"/>
-    <field name="toleranceMm" uuid="F0030008000000000000000000000000" type="6" id="8"/>
-    <field name="labourHours" uuid="F0030009000000000000000000000000" type="6" id="9"/>
-    <field name="unitPriceGBP" uuid="F0030010000000000000000000000000" type="6" id="10"/>
-    <field name="isFrozen" uuid="F0030011000000000000000000000000" type="1" id="11"/>
-    <field name="createdOn" uuid="F0030012000000000000000000000000" type="8" id="12"/>
-    <field name="notes" uuid="F0030013000000000000000000000000" type="14" id="13"/>
-    <primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
-  </table>
-  <table name="BomItems" uuid="A0040000000000000000000000000000" id="4">
-    <field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="specRevisionID" uuid="F0040002000000000000000000000000" type="4" not_null="true" id="2"/>
-    <field name="itemCode" uuid="F0040003000000000000000000000000" type="10" limiting_length="48" id="3"/>
-    <field name="itemLabel" uuid="F0040004000000000000000000000000" type="10" limiting_length="160" id="4"/>
-    <field name="materialKind" uuid="F0040005000000000000000000000000" type="10" limiting_length="32" id="5"/>
-    <field name="qtyPerUnit" uuid="F0040006000000000000000000000000" type="6" id="6"/>
-    <field name="unitName" uuid="F0040007000000000000000000000000" type="10" limiting_length="24" id="7"/>
-    <field name="unitCostGBP" uuid="F0040008000000000000000000000000" type="6" id="8"/>
-    <field name="wastagePct" uuid="F0040009000000000000000000000000" type="6" id="9"/>
-    <primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
-  </table>
-  <table name="RouteOps" uuid="A0050000000000000000000000000000" id="5">
-    <field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="specRevisionID" uuid="F0050002000000000000000000000000" type="4" not_null="true" id="2"/>
-    <field name="seqNo" uuid="F0050003000000000000000000000000" type="4" id="3"/>
-    <field name="stageName" uuid="F0050004000000000000000000000000" type="10" limiting_length="32" id="4"/>
-    <field name="opName" uuid="F0050005000000000000000000000000" type="10" limiting_length="120" id="5"/>
-    <field name="stdMinutes" uuid="F0050006000000000000000000000000" type="6" id="6"/>
-    <field name="isMandatory" uuid="F0050007000000000000000000000000" type="1" id="7"/>
-    <field name="checkRequired" uuid="F0050008000000000000000000000000" type="1" id="8"/>
-    <primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
-  </table>
-  <table name="DyeLots" uuid="A0060000000000000000000000000000" id="6">
-    <field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="lotCode" uuid="F0060002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
-    <field name="productID" uuid="F0060003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="shadeName" uuid="F0060004000000000000000000000000" type="10" limiting_length="80" id="4"/>
-    <field name="shadeHex" uuid="F0060005000000000000000000000000" type="10" limiting_length="16" id="5"/>
-    <field name="supplierName" uuid="F0060006000000000000000000000000" type="10" limiting_length="120" id="6"/>
-    <field name="dyedOn" uuid="F0060007000000000000000000000000" type="8" id="7"/>
-    <field name="deltaE" uuid="F0060008000000000000000000000000" type="6" id="8"/>
-    <field name="notes" uuid="F0060009000000000000000000000000" type="14" id="9"/>
-    <primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
-  </table>
-  <table name="FabricRolls" uuid="A0070000000000000000000000000000" id="7">
-    <field name="ID" uuid="F0070001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="rollCode" uuid="F0070002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
-    <field name="productID" uuid="F0070003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="dyeLotID" uuid="F0070004000000000000000000000000" type="4" not_null="true" id="4"/>
-    <field name="supplierLot" uuid="F0070005000000000000000000000000" type="10" limiting_length="64" id="5"/>
-    <field name="shadeCode" uuid="F0070006000000000000000000000000" type="10" limiting_length="48" id="6"/>
-    <field name="widthCm" uuid="F0070007000000000000000000000000" type="6" id="7"/>
-    <field name="originalLengthM" uuid="F0070008000000000000000000000000" type="6" id="8"/>
-    <field name="rackLocation" uuid="F0070009000000000000000000000000" type="10" limiting_length="48" id="9"/>
-    <field name="inspectionState" uuid="F0070010000000000000000000000000" type="10" limiting_length="32" id="10"/>
-    <field name="rollState" uuid="F0070011000000000000000000000000" type="10" limiting_length="32" id="11"/>
-    <field name="receivedOn" uuid="F0070012000000000000000000000000" type="8" id="12"/>
-    <field name="unitCostPerM" uuid="F0070013000000000000000000000000" type="6" id="13"/>
-    <field name="notes" uuid="F0070014000000000000000000000000" type="14" id="14"/>
-    <primary_key field_name="ID" field_uuid="F0070001000000000000000000000000"/>
-  </table>
-  <table name="RollMovements" uuid="A0080000000000000000000000000000" id="8">
-    <field name="ID" uuid="F0080001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="fabricRollID" uuid="F0080002000000000000000000000000" type="4" not_null="true" id="2"/>
-    <field name="orderID" uuid="F0080003000000000000000000000000" type="4" id="3"/>
-    <field name="movementKind" uuid="F0080004000000000000000000000000" type="10" limiting_length="32" not_null="true" id="4"/>
-    <field name="lengthDeltaM" uuid="F0080005000000000000000000000000" type="6" not_null="true" id="5"/>
-    <field name="occurredOn" uuid="F0080006000000000000000000000000" type="8" id="6"/>
-    <field name="actorName" uuid="F0080007000000000000000000000000" type="10" limiting_length="80" id="7"/>
-    <field name="referenceCode" uuid="F0080008000000000000000000000000" type="10" limiting_length="64" id="8"/>
-    <field name="reasonText" uuid="F0080009000000000000000000000000" type="14" id="9"/>
-    <field name="idempotencyKey" uuid="F0080010000000000000000000000000" type="10" limiting_length="120" unique="true" id="10"/>
-    <primary_key field_name="ID" field_uuid="F0080001000000000000000000000000"/>
-  </table>
-  <table name="Quotations" uuid="A0090000000000000000000000000000" id="9">
-    <field name="ID" uuid="F0090001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="quoteNumber" uuid="F0090002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
-    <field name="customerID" uuid="F0090003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="quoteState" uuid="F0090004000000000000000000000000" type="10" limiting_length="24" id="4"/>
-    <field name="currencyCode" uuid="F0090005000000000000000000000000" type="10" limiting_length="8" id="5"/>
-    <field name="fxRateUsed" uuid="F0090006000000000000000000000000" type="6" id="6"/>
-    <field name="fxSource" uuid="F0090007000000000000000000000000" type="10" limiting_length="64" id="7"/>
-    <field name="quoteDate" uuid="F0090008000000000000000000000000" type="8" id="8"/>
-    <field name="validUntil" uuid="F0090009000000000000000000000000" type="8" id="9"/>
-    <field name="leadWorkingDays" uuid="F0090010000000000000000000000000" type="4" id="10"/>
-    <field name="estimatedDelivery" uuid="F0090011000000000000000000000000" type="8" id="11"/>
-    <field name="subtotalGBP" uuid="F0090012000000000000000000000000" type="6" id="12"/>
-    <field name="totalForeign" uuid="F0090013000000000000000000000000" type="6" id="13"/>
-    <field name="notes" uuid="F0090014000000000000000000000000" type="14" id="14"/>
-    <field name="idempotencyKey" uuid="F0090015000000000000000000000000" type="10" limiting_length="120" unique="true" id="15"/>
-    <primary_key field_name="ID" field_uuid="F0090001000000000000000000000000"/>
-  </table>
-  <table name="QuoteLines" uuid="A0100000000000000000000000000000" id="10">
-    <field name="ID" uuid="F0100001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="quotationID" uuid="F0100002000000000000000000000000" type="4" not_null="true" id="2"/>
-    <field name="specRevisionID" uuid="F0100003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="lineNo" uuid="F0100004000000000000000000000000" type="4" id="4"/>
-    <field name="descriptionText" uuid="F0100005000000000000000000000000" type="10" limiting_length="200" id="5"/>
-    <field name="qty" uuid="F0100006000000000000000000000000" type="6" id="6"/>
-    <field name="unitMaterialGBP" uuid="F0100007000000000000000000000000" type="6" id="7"/>
-    <field name="unitLabourGBP" uuid="F0100008000000000000000000000000" type="6" id="8"/>
-    <field name="unitPriceGBP" uuid="F0100009000000000000000000000000" type="6" id="9"/>
-    <field name="lineTotalGBP" uuid="F0100010000000000000000000000000" type="6" id="10"/>
-    <field name="optionsText" uuid="F0100011000000000000000000000000" type="14" id="11"/>
-    <primary_key field_name="ID" field_uuid="F0100001000000000000000000000000"/>
-  </table>
-  <table name="ProductionOrders" uuid="A0110000000000000000000000000000" id="11">
-    <field name="ID" uuid="F0110001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="orderNumber" uuid="F0110002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
-    <field name="quotationID" uuid="F0110003000000000000000000000000" type="4" id="3"/>
-    <field name="customerID" uuid="F0110004000000000000000000000000" type="4" not_null="true" id="4"/>
-    <field name="specRevisionID" uuid="F0110005000000000000000000000000" type="4" not_null="true" id="5"/>
-    <field name="orderStage" uuid="F0110006000000000000000000000000" type="10" limiting_length="24" id="6"/>
-    <field name="priority" uuid="F0110007000000000000000000000000" type="10" limiting_length="24" id="7"/>
-    <field name="orderedQty" uuid="F0110008000000000000000000000000" type="6" id="8"/>
-    <field name="completedQty" uuid="F0110009000000000000000000000000" type="6" id="9"/>
-    <field name="reworkQty" uuid="F0110010000000000000000000000000" type="6" id="10"/>
-    <field name="scrapQty" uuid="F0110011000000000000000000000000" type="6" id="11"/>
-    <field name="acceptedQty" uuid="F0110012000000000000000000000000" type="6" id="12"/>
-    <field name="dispatchedQty" uuid="F0110013000000000000000000000000" type="6" id="13"/>
-    <field name="dueOn" uuid="F0110014000000000000000000000000" type="8" id="14"/>
-    <field name="releasedOn" uuid="F0110015000000000000000000000000" type="8" id="15"/>
-    <field name="dispatchedOn" uuid="F0110016000000000000000000000000" type="8" id="16"/>
-    <field name="specSnapshot" uuid="F0110017000000000000000000000000" type="21" id="17"/>
-    <field name="notes" uuid="F0110018000000000000000000000000" type="14" id="18"/>
-    <field name="idempotencyKey" uuid="F0110019000000000000000000000000" type="10" limiting_length="120" unique="true" id="19"/>
-    <primary_key field_name="ID" field_uuid="F0110001000000000000000000000000"/>
-  </table>
-  <table name="RollReservations" uuid="A0120000000000000000000000000000" id="12">
-    <field name="ID" uuid="F0120001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="orderID" uuid="F0120002000000000000000000000000" type="4" not_null="true" id="2"/>
-    <field name="fabricRollID" uuid="F0120003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="reservedLengthM" uuid="F0120004000000000000000000000000" type="6" not_null="true" id="4"/>
-    <field name="resState" uuid="F0120005000000000000000000000000" type="10" limiting_length="24" id="5"/>
-    <field name="createdOn" uuid="F0120006000000000000000000000000" type="8" id="6"/>
-    <field name="releasedOn" uuid="F0120007000000000000000000000000" type="8" id="7"/>
-    <field name="actorName" uuid="F0120008000000000000000000000000" type="10" limiting_length="80" id="8"/>
-    <field name="notes" uuid="F0120009000000000000000000000000" type="14" id="9"/>
-    <primary_key field_name="ID" field_uuid="F0120001000000000000000000000000"/>
-  </table>
-  <table name="Concessions" uuid="A0130000000000000000000000000000" id="13">
-    <field name="ID" uuid="F0130001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="concessionCode" uuid="F0130002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
-    <field name="orderID" uuid="F0130003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="concessionKind" uuid="F0130004000000000000000000000000" type="10" limiting_length="48" id="4"/>
-    <field name="dyeLotCodes" uuid="F0130005000000000000000000000000" type="10" limiting_length="160" id="5"/>
-    <field name="summaryText" uuid="F0130006000000000000000000000000" type="14" id="6"/>
-    <field name="rationaleText" uuid="F0130007000000000000000000000000" type="14" id="7"/>
-    <field name="concessionState" uuid="F0130008000000000000000000000000" type="10" limiting_length="24" id="8"/>
-    <field name="requestedBy" uuid="F0130009000000000000000000000000" type="10" limiting_length="80" id="9"/>
-    <field name="requestedOn" uuid="F0130010000000000000000000000000" type="8" id="10"/>
-    <field name="approvedBy" uuid="F0130011000000000000000000000000" type="10" limiting_length="80" id="11"/>
-    <field name="approvedOn" uuid="F0130012000000000000000000000000" type="8" id="12"/>
-    <primary_key field_name="ID" field_uuid="F0130001000000000000000000000000"/>
-  </table>
-  <table name="CuttingPlans" uuid="A0140000000000000000000000000000" id="14">
-    <field name="ID" uuid="F0140001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="planCode" uuid="F0140002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
-    <field name="orderID" uuid="F0140003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="versionNo" uuid="F0140004000000000000000000000000" type="4" id="4"/>
-    <field name="planState" uuid="F0140005000000000000000000000000" type="10" limiting_length="24" id="5"/>
-    <field name="requiredNetM" uuid="F0140006000000000000000000000000" type="6" id="6"/>
-    <field name="plannedGrossM" uuid="F0140007000000000000000000000000" type="6" id="7"/>
-    <field name="trimAllowanceM" uuid="F0140008000000000000000000000000" type="6" id="8"/>
-    <field name="expectedYieldPct" uuid="F0140009000000000000000000000000" type="6" id="9"/>
-    <field name="expectedOffcutM" uuid="F0140010000000000000000000000000" type="6" id="10"/>
-    <field name="expectedWastePct" uuid="F0140011000000000000000000000000" type="6" id="11"/>
-    <field name="actualConsumedM" uuid="F0140012000000000000000000000000" type="6" id="12"/>
-    <field name="actualRemnantM" uuid="F0140013000000000000000000000000" type="6" id="13"/>
-    <field name="hasLotMix" uuid="F0140014000000000000000000000000" type="1" id="14"/>
-    <field name="concessionID" uuid="F0140015000000000000000000000000" type="4" id="15"/>
-    <field name="releasedOn" uuid="F0140016000000000000000000000000" type="8" id="16"/>
-    <field name="completedOn" uuid="F0140017000000000000000000000000" type="8" id="17"/>
-    <field name="notes" uuid="F0140018000000000000000000000000" type="14" id="18"/>
-    <primary_key field_name="ID" field_uuid="F0140001000000000000000000000000"/>
-  </table>
-  <table name="CuttingLines" uuid="A0150000000000000000000000000000" id="15">
-    <field name="ID" uuid="F0150001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="cuttingPlanID" uuid="F0150002000000000000000000000000" type="4" not_null="true" id="2"/>
-    <field name="fabricRollID" uuid="F0150003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="plannedCutM" uuid="F0150004000000000000000000000000" type="6" id="4"/>
-    <field name="actualCutM" uuid="F0150005000000000000000000000000" type="6" id="5"/>
-    <field name="remnantM" uuid="F0150006000000000000000000000000" type="6" id="6"/>
-    <field name="wasteM" uuid="F0150007000000000000000000000000" type="6" id="7"/>
-    <field name="dyeLotCode" uuid="F0150008000000000000000000000000" type="10" limiting_length="48" id="8"/>
-    <primary_key field_name="ID" field_uuid="F0150001000000000000000000000000"/>
-  </table>
-  <table name="OrderOperations" uuid="A0160000000000000000000000000000" id="16">
-    <field name="ID" uuid="F0160001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="orderID" uuid="F0160002000000000000000000000000" type="4" not_null="true" id="2"/>
-    <field name="seqNo" uuid="F0160003000000000000000000000000" type="4" id="3"/>
-    <field name="stageName" uuid="F0160004000000000000000000000000" type="10" limiting_length="32" id="4"/>
-    <field name="opName" uuid="F0160005000000000000000000000000" type="10" limiting_length="120" id="5"/>
-    <field name="isMandatory" uuid="F0160006000000000000000000000000" type="1" id="6"/>
-    <field name="checkRequired" uuid="F0160007000000000000000000000000" type="1" id="7"/>
-    <field name="opState" uuid="F0160008000000000000000000000000" type="10" limiting_length="24" id="8"/>
-    <field name="qtyCompleted" uuid="F0160009000000000000000000000000" type="6" id="9"/>
-    <field name="qtyRework" uuid="F0160010000000000000000000000000" type="6" id="10"/>
-    <field name="qtyScrap" uuid="F0160011000000000000000000000000" type="6" id="11"/>
-    <field name="operatorName" uuid="F0160012000000000000000000000000" type="10" limiting_length="80" id="12"/>
-    <field name="completedOn" uuid="F0160013000000000000000000000000" type="8" id="13"/>
-    <field name="notes" uuid="F0160014000000000000000000000000" type="14" id="14"/>
-    <primary_key field_name="ID" field_uuid="F0160001000000000000000000000000"/>
-  </table>
-  <table name="QualityEvents" uuid="A0170000000000000000000000000000" id="17">
-    <field name="ID" uuid="F0170001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="orderID" uuid="F0170002000000000000000000000000" type="4" not_null="true" id="2"/>
-    <field name="orderOpID" uuid="F0170003000000000000000000000000" type="4" id="3"/>
-    <field name="eventKind" uuid="F0170004000000000000000000000000" type="10" limiting_length="32" id="4"/>
-    <field name="severity" uuid="F0170005000000000000000000000000" type="10" limiting_length="24" id="5"/>
-    <field name="defectQty" uuid="F0170006000000000000000000000000" type="6" id="6"/>
-    <field name="reworkQty" uuid="F0170007000000000000000000000000" type="6" id="7"/>
-    <field name="scrapQty" uuid="F0170008000000000000000000000000" type="6" id="8"/>
-    <field name="reasonCode" uuid="F0170009000000000000000000000000" type="10" limiting_length="48" id="9"/>
-    <field name="detailText" uuid="F0170010000000000000000000000000" type="14" id="10"/>
-    <field name="inspectorName" uuid="F0170011000000000000000000000000" type="10" limiting_length="80" id="11"/>
-    <field name="recordedOn" uuid="F0170012000000000000000000000000" type="8" id="12"/>
-    <field name="resolvedFlag" uuid="F0170013000000000000000000000000" type="1" id="13"/>
-    <primary_key field_name="ID" field_uuid="F0170001000000000000000000000000"/>
-  </table>
-  <table name="DispatchNotes" uuid="A0180000000000000000000000000000" id="18">
-    <field name="ID" uuid="F0180001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="dispatchNumber" uuid="F0180002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
-    <field name="orderID" uuid="F0180003000000000000000000000000" type="4" not_null="true" id="3"/>
-    <field name="dispatchState" uuid="F0180004000000000000000000000000" type="10" limiting_length="24" id="4"/>
-    <field name="qtyShipped" uuid="F0180005000000000000000000000000" type="6" id="5"/>
-    <field name="carrierName" uuid="F0180006000000000000000000000000" type="10" limiting_length="80" id="6"/>
-    <field name="trackingRef" uuid="F0180007000000000000000000000000" type="10" limiting_length="80" id="7"/>
-    <field name="shippedOn" uuid="F0180008000000000000000000000000" type="8" id="8"/>
-    <field name="recipientText" uuid="F0180009000000000000000000000000" type="14" id="9"/>
-    <field name="notes" uuid="F0180010000000000000000000000000" type="14" id="10"/>
-    <field name="idempotencyKey" uuid="F0180011000000000000000000000000" type="10" limiting_length="120" unique="true" id="11"/>
-    <primary_key field_name="ID" field_uuid="F0180001000000000000000000000000"/>
-  </table>
-  <table name="IssuedDocuments" uuid="A0190000000000000000000000000000" id="19">
-    <field name="ID" uuid="F0190001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="docNumber" uuid="F0190002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
-    <field name="docKind" uuid="F0190003000000000000000000000000" type="10" limiting_length="32" id="3"/>
-    <field name="versionNo" uuid="F0190004000000000000000000000000" type="4" id="4"/>
-    <field name="orderID" uuid="F0190005000000000000000000000000" type="4" id="5"/>
-    <field name="quotationID" uuid="F0190006000000000000000000000000" type="4" id="6"/>
-    <field name="issuedOn" uuid="F0190007000000000000000000000000" type="8" id="7"/>
-    <field name="issuedBy" uuid="F0190008000000000000000000000000" type="10" limiting_length="80" id="8"/>
-    <field name="pdfPath" uuid="F0190009000000000000000000000000" type="14" id="9"/>
-    <field name="payloadSnapshot" uuid="F0190010000000000000000000000000" type="21" id="10"/>
-    <primary_key field_name="ID" field_uuid="F0190001000000000000000000000000"/>
-  </table>
-  <table name="ExternalCache" uuid="A0200000000000000000000000000000" id="20">
-    <field name="ID" uuid="F0200001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="cacheKey" uuid="F0200002000000000000000000000000" type="10" limiting_length="160" unique="true" not_null="true" id="2"/>
-    <field name="providerName" uuid="F0200003000000000000000000000000" type="10" limiting_length="48" id="3"/>
-    <field name="endpointUrl" uuid="F0200004000000000000000000000000" type="14" id="4"/>
-    <field name="httpStatus" uuid="F0200005000000000000000000000000" type="4" id="5"/>
-    <field name="fetchedAt" uuid="F0200006000000000000000000000000" type="10" limiting_length="40" id="6"/>
-    <field name="expiresAt" uuid="F0200007000000000000000000000000" type="10" limiting_length="40" id="7"/>
-    <field name="payloadJson" uuid="F0200008000000000000000000000000" type="21" id="8"/>
-    <field name="provenanceNote" uuid="F0200009000000000000000000000000" type="10" limiting_length="64" id="9"/>
-    <primary_key field_name="ID" field_uuid="F0200001000000000000000000000000"/>
-  </table>
-  <table name="AuditLogs" uuid="A0210000000000000000000000000000" id="21">
-    <field name="ID" uuid="F0210001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="entityName" uuid="F0210002000000000000000000000000" type="10" limiting_length="48" id="2"/>
-    <field name="entityID" uuid="F0210003000000000000000000000000" type="4" id="3"/>
-    <field name="actionName" uuid="F0210004000000000000000000000000" type="10" limiting_length="64" id="4"/>
-    <field name="actorName" uuid="F0210005000000000000000000000000" type="10" limiting_length="80" id="5"/>
-    <field name="occurredAt" uuid="F0210006000000000000000000000000" type="10" limiting_length="40" id="6"/>
-    <field name="detailText" uuid="F0210007000000000000000000000000" type="14" id="7"/>
-    <primary_key field_name="ID" field_uuid="F0210001000000000000000000000000"/>
-  </table>
-  <relation name_Nto1="product" name_1toN="revisions" uuid="D0010000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0030002000000000000000000000000" name="productID">
-        <table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0020001000000000000000000000000" name="ID">
-        <table_ref uuid="A0020000000000000000000000000000" name="Products"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="specRevision" name_1toN="bomItems" uuid="D0020000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="delete" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0040002000000000000000000000000" name="specRevisionID">
-        <table_ref uuid="A0040000000000000000000000000000" name="BomItems"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0030001000000000000000000000000" name="ID">
-        <table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="specRevision" name_1toN="routeOps" uuid="D0030000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="delete" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0050002000000000000000000000000" name="specRevisionID">
-        <table_ref uuid="A0050000000000000000000000000000" name="RouteOps"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0030001000000000000000000000000" name="ID">
-        <table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="product" name_1toN="dyeLots" uuid="D0040000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0060003000000000000000000000000" name="productID">
-        <table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0020001000000000000000000000000" name="ID">
-        <table_ref uuid="A0020000000000000000000000000000" name="Products"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="product" name_1toN="rolls" uuid="D0050000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0070003000000000000000000000000" name="productID">
-        <table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0020001000000000000000000000000" name="ID">
-        <table_ref uuid="A0020000000000000000000000000000" name="Products"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="dyeLot" name_1toN="rolls" uuid="D0060000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0070004000000000000000000000000" name="dyeLotID">
-        <table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0060001000000000000000000000000" name="ID">
-        <table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="fabricRoll" name_1toN="movements" uuid="D0070000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0080002000000000000000000000000" name="fabricRollID">
-        <table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0070001000000000000000000000000" name="ID">
-        <table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="order" name_1toN="rollMovements" uuid="D0080000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="none" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0080003000000000000000000000000" name="orderID">
-        <table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0110001000000000000000000000000" name="ID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="customer" name_1toN="quotations" uuid="D0090000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0090003000000000000000000000000" name="customerID">
-        <table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0010001000000000000000000000000" name="ID">
-        <table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="quotation" name_1toN="lines" uuid="D0100000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="delete" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0100002000000000000000000000000" name="quotationID">
-        <table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0090001000000000000000000000000" name="ID">
-        <table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="specRevision" name_1toN="quoteLines" uuid="D0110000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0100003000000000000000000000000" name="specRevisionID">
-        <table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0030001000000000000000000000000" name="ID">
-        <table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="quotation" name_1toN="orders" uuid="D0120000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="none" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0110003000000000000000000000000" name="quotationID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0090001000000000000000000000000" name="ID">
-        <table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="customer" name_1toN="orders" uuid="D0130000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0110004000000000000000000000000" name="customerID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0010001000000000000000000000000" name="ID">
-        <table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="specRevision" name_1toN="orders" uuid="D0140000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0110005000000000000000000000000" name="specRevisionID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0030001000000000000000000000000" name="ID">
-        <table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="order" name_1toN="reservations" uuid="D0150000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="delete" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0120002000000000000000000000000" name="orderID">
-        <table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0110001000000000000000000000000" name="ID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="fabricRoll" name_1toN="reservations" uuid="D0160000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0120003000000000000000000000000" name="fabricRollID">
-        <table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0070001000000000000000000000000" name="ID">
-        <table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="order" name_1toN="concessions" uuid="D0170000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="delete" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0130003000000000000000000000000" name="orderID">
-        <table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0110001000000000000000000000000" name="ID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="order" name_1toN="cuttingPlans" uuid="D0180000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="delete" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0140003000000000000000000000000" name="orderID">
-        <table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0110001000000000000000000000000" name="ID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="concession" name_1toN="cuttingPlans" uuid="D0190000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="none" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0140015000000000000000000000000" name="concessionID">
-        <table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0130001000000000000000000000000" name="ID">
-        <table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="cuttingPlan" name_1toN="lines" uuid="D0200000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="delete" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0150002000000000000000000000000" name="cuttingPlanID">
-        <table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0140001000000000000000000000000" name="ID">
-        <table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="fabricRoll" name_1toN="cuttingLines" uuid="D0210000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0150003000000000000000000000000" name="fabricRollID">
-        <table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0070001000000000000000000000000" name="ID">
-        <table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="order" name_1toN="operations" uuid="D0220000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="delete" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0160002000000000000000000000000" name="orderID">
-        <table_ref uuid="A0160000000000000000000000000000" name="OrderOperations"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0110001000000000000000000000000" name="ID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="order" name_1toN="qualityEvents" uuid="D0230000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="delete" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0170002000000000000000000000000" name="orderID">
-        <table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0110001000000000000000000000000" name="ID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="orderOp" name_1toN="qualityEvents" uuid="D0240000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="none" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0170003000000000000000000000000" name="orderOpID">
-        <table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0160001000000000000000000000000" name="ID">
-        <table_ref uuid="A0160000000000000000000000000000" name="OrderOperations"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="order" name_1toN="dispatchNotes" uuid="D0250000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0180003000000000000000000000000" name="orderID">
-        <table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0110001000000000000000000000000" name="ID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="order" name_1toN="documents" uuid="D0260000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="none" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0190005000000000000000000000000" name="orderID">
-        <table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0110001000000000000000000000000" name="ID">
-        <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="quotation" name_1toN="documents" uuid="D0270000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="none" foreign_key="false" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0190006000000000000000000000000" name="quotationID">
-        <table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0090001000000000000000000000000" name="ID">
-        <table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
-    <field_ref uuid="F0010001000000000000000000000000" name="ID">
-      <table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0010002000000000000000000000000" type="7">
-    <field_ref uuid="F0010002000000000000000000000000" name="customerCode">
-      <table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
-    <field_ref uuid="F0020001000000000000000000000000" name="ID">
-      <table_ref uuid="A0020000000000000000000000000000" name="Products"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0020002000000000000000000000000" type="7">
-    <field_ref uuid="F0020002000000000000000000000000" name="sku">
-      <table_ref uuid="A0020000000000000000000000000000" name="Products"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
-    <field_ref uuid="F0030001000000000000000000000000" name="ID">
-      <table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0030002000000000000000000000000" type="3">
-    <field_ref uuid="F0030002000000000000000000000000" name="productID">
-      <table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0030004000000000000000000000000" type="7">
-    <field_ref uuid="F0030004000000000000000000000000" name="revCode">
-      <table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
-    <field_ref uuid="F0040001000000000000000000000000" name="ID">
-      <table_ref uuid="A0040000000000000000000000000000" name="BomItems"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0040002000000000000000000000000" type="3">
-    <field_ref uuid="F0040002000000000000000000000000" name="specRevisionID">
-      <table_ref uuid="A0040000000000000000000000000000" name="BomItems"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="7">
-    <field_ref uuid="F0050001000000000000000000000000" name="ID">
-      <table_ref uuid="A0050000000000000000000000000000" name="RouteOps"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0050002000000000000000000000000" type="3">
-    <field_ref uuid="F0050002000000000000000000000000" name="specRevisionID">
-      <table_ref uuid="A0050000000000000000000000000000" name="RouteOps"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7">
-    <field_ref uuid="F0060001000000000000000000000000" name="ID">
-      <table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0060002000000000000000000000000" type="7">
-    <field_ref uuid="F0060002000000000000000000000000" name="lotCode">
-      <table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0060003000000000000000000000000" type="3">
-    <field_ref uuid="F0060003000000000000000000000000" name="productID">
-      <table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0070001000000000000000000000000" type="7">
-    <field_ref uuid="F0070001000000000000000000000000" name="ID">
-      <table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0070002000000000000000000000000" type="7">
-    <field_ref uuid="F0070002000000000000000000000000" name="rollCode">
-      <table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0070003000000000000000000000000" type="3">
-    <field_ref uuid="F0070003000000000000000000000000" name="productID">
-      <table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0070004000000000000000000000000" type="3">
-    <field_ref uuid="F0070004000000000000000000000000" name="dyeLotID">
-      <table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0080001000000000000000000000000" type="7">
-    <field_ref uuid="F0080001000000000000000000000000" name="ID">
-      <table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0080002000000000000000000000000" type="3">
-    <field_ref uuid="F0080002000000000000000000000000" name="fabricRollID">
-      <table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0080003000000000000000000000000" type="3">
-    <field_ref uuid="F0080003000000000000000000000000" name="orderID">
-      <table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0080010000000000000000000000000" type="7">
-    <field_ref uuid="F0080010000000000000000000000000" name="idempotencyKey">
-      <table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0090001000000000000000000000000" type="7">
-    <field_ref uuid="F0090001000000000000000000000000" name="ID">
-      <table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0090002000000000000000000000000" type="7">
-    <field_ref uuid="F0090002000000000000000000000000" name="quoteNumber">
-      <table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0090003000000000000000000000000" type="3">
-    <field_ref uuid="F0090003000000000000000000000000" name="customerID">
-      <table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0090015000000000000000000000000" type="7">
-    <field_ref uuid="F0090015000000000000000000000000" name="idempotencyKey">
-      <table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0100001000000000000000000000000" type="7">
-    <field_ref uuid="F0100001000000000000000000000000" name="ID">
-      <table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0100002000000000000000000000000" type="3">
-    <field_ref uuid="F0100002000000000000000000000000" name="quotationID">
-      <table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0100003000000000000000000000000" type="3">
-    <field_ref uuid="F0100003000000000000000000000000" name="specRevisionID">
-      <table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0110001000000000000000000000000" type="7">
-    <field_ref uuid="F0110001000000000000000000000000" name="ID">
-      <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0110002000000000000000000000000" type="7">
-    <field_ref uuid="F0110002000000000000000000000000" name="orderNumber">
-      <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0110003000000000000000000000000" type="3">
-    <field_ref uuid="F0110003000000000000000000000000" name="quotationID">
-      <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0110004000000000000000000000000" type="3">
-    <field_ref uuid="F0110004000000000000000000000000" name="customerID">
-      <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0110005000000000000000000000000" type="3">
-    <field_ref uuid="F0110005000000000000000000000000" name="specRevisionID">
-      <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0110019000000000000000000000000" type="7">
-    <field_ref uuid="F0110019000000000000000000000000" name="idempotencyKey">
-      <table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0120001000000000000000000000000" type="7">
-    <field_ref uuid="F0120001000000000000000000000000" name="ID">
-      <table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0120002000000000000000000000000" type="3">
-    <field_ref uuid="F0120002000000000000000000000000" name="orderID">
-      <table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0120003000000000000000000000000" type="3">
-    <field_ref uuid="F0120003000000000000000000000000" name="fabricRollID">
-      <table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0130001000000000000000000000000" type="7">
-    <field_ref uuid="F0130001000000000000000000000000" name="ID">
-      <table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0130002000000000000000000000000" type="7">
-    <field_ref uuid="F0130002000000000000000000000000" name="concessionCode">
-      <table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0130003000000000000000000000000" type="3">
-    <field_ref uuid="F0130003000000000000000000000000" name="orderID">
-      <table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0140001000000000000000000000000" type="7">
-    <field_ref uuid="F0140001000000000000000000000000" name="ID">
-      <table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0140002000000000000000000000000" type="7">
-    <field_ref uuid="F0140002000000000000000000000000" name="planCode">
-      <table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0140003000000000000000000000000" type="3">
-    <field_ref uuid="F0140003000000000000000000000000" name="orderID">
-      <table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0140015000000000000000000000000" type="3">
-    <field_ref uuid="F0140015000000000000000000000000" name="concessionID">
-      <table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0150001000000000000000000000000" type="7">
-    <field_ref uuid="F0150001000000000000000000000000" name="ID">
-      <table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0150002000000000000000000000000" type="3">
-    <field_ref uuid="F0150002000000000000000000000000" name="cuttingPlanID">
-      <table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0150003000000000000000000000000" type="3">
-    <field_ref uuid="F0150003000000000000000000000000" name="fabricRollID">
-      <table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0160001000000000000000000000000" type="7">
-    <field_ref uuid="F0160001000000000000000000000000" name="ID">
-      <table_ref uuid="A0160000000000000000000000000000" name="OrderOperations"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0160002000000000000000000000000" type="3">
-    <field_ref uuid="F0160002000000000000000000000000" name="orderID">
-      <table_ref uuid="A0160000000000000000000000000000" name="OrderOperations"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0170001000000000000000000000000" type="7">
-    <field_ref uuid="F0170001000000000000000000000000" name="ID">
-      <table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0170002000000000000000000000000" type="3">
-    <field_ref uuid="F0170002000000000000000000000000" name="orderID">
-      <table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0170003000000000000000000000000" type="3">
-    <field_ref uuid="F0170003000000000000000000000000" name="orderOpID">
-      <table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0180001000000000000000000000000" type="7">
-    <field_ref uuid="F0180001000000000000000000000000" name="ID">
-      <table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0180002000000000000000000000000" type="7">
-    <field_ref uuid="F0180002000000000000000000000000" name="dispatchNumber">
-      <table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0180003000000000000000000000000" type="3">
-    <field_ref uuid="F0180003000000000000000000000000" name="orderID">
-      <table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0180011000000000000000000000000" type="7">
-    <field_ref uuid="F0180011000000000000000000000000" name="idempotencyKey">
-      <table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0190001000000000000000000000000" type="7">
-    <field_ref uuid="F0190001000000000000000000000000" name="ID">
-      <table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0190002000000000000000000000000" type="7">
-    <field_ref uuid="F0190002000000000000000000000000" name="docNumber">
-      <table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0190005000000000000000000000000" type="3">
-    <field_ref uuid="F0190005000000000000000000000000" name="orderID">
-      <table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0190006000000000000000000000000" type="3">
-    <field_ref uuid="F0190006000000000000000000000000" name="quotationID">
-      <table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0200001000000000000000000000000" type="7">
-    <field_ref uuid="F0200001000000000000000000000000" name="ID">
-      <table_ref uuid="A0200000000000000000000000000000" name="ExternalCache"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0200002000000000000000000000000" type="7">
-    <field_ref uuid="F0200002000000000000000000000000" name="cacheKey">
-      <table_ref uuid="A0200000000000000000000000000000" name="ExternalCache"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0210001000000000000000000000000" type="7">
-    <field_ref uuid="F0210001000000000000000000000000" name="ID">
-      <table_ref uuid="A0210000000000000000000000000000" name="AuditLogs"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0210003000000000000000000000000" type="3">
-    <field_ref uuid="F0210003000000000000000000000000" name="entityID">
-      <table_ref uuid="A0210000000000000000000000000000" name="AuditLogs"/>
-    </field_ref>
-  </index>
-  <base_extra>
-    <journal_file journal_file_enabled="false"/>
-  </base_extra>
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Customers" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="customerCode" uuid="F0010002000000000000000000000000" type="10" limiting_length="40" unique="true" not_null="true" id="2"/>
+		<field name="companyName" uuid="F0010003000000000000000000000000" type="10" limiting_length="160" not_null="true" id="3"/>
+		<field name="contactName" uuid="F0010004000000000000000000000000" type="10" limiting_length="120" id="4"/>
+		<field name="email" uuid="F0010005000000000000000000000000" type="10" limiting_length="160" id="5"/>
+		<field name="countryCode" uuid="F0010006000000000000000000000000" type="10" limiting_length="8" id="6"/>
+		<field name="currencyCode" uuid="F0010007000000000000000000000000" type="10" limiting_length="8" id="7"/>
+		<field name="addressText" uuid="F0010008000000000000000000000000" type="14" id="8"/>
+		<field name="notes" uuid="F0010009000000000000000000000000" type="14" id="9"/>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+	</table>
+	<table name="Products" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="sku" uuid="F0020002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
+		<field name="title" uuid="F0020003000000000000000000000000" type="10" limiting_length="160" not_null="true" id="3"/>
+		<field name="category" uuid="F0020004000000000000000000000000" type="10" limiting_length="48" id="4"/>
+		<field name="fabricFamily" uuid="F0020005000000000000000000000000" type="10" limiting_length="64" id="5"/>
+		<field name="defaultWidthCm" uuid="F0020006000000000000000000000000" type="6" id="6"/>
+		<field name="defaultCurrency" uuid="F0020007000000000000000000000000" type="10" limiting_length="8" id="7"/>
+		<field name="labourRatePerHr" uuid="F0020008000000000000000000000000" type="6" id="8"/>
+		<field name="isActive" uuid="F0020009000000000000000000000000" type="1" id="9"/>
+		<field name="latestRevNum" uuid="F0020010000000000000000000000000" type="4" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+	</table>
+	<table name="SpecRevisions" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="productID" uuid="F0030002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="revNumber" uuid="F0030003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="revCode" uuid="F0030004000000000000000000000000" type="10" limiting_length="64" unique="true" not_null="true" id="4"/>
+		<field name="widthCm" uuid="F0030005000000000000000000000000" type="6" id="5"/>
+		<field name="dropCm" uuid="F0030006000000000000000000000000" type="6" id="6"/>
+		<field name="patternRepeatCm" uuid="F0030007000000000000000000000000" type="6" id="7"/>
+		<field name="toleranceMm" uuid="F0030008000000000000000000000000" type="6" id="8"/>
+		<field name="labourHours" uuid="F0030009000000000000000000000000" type="6" id="9"/>
+		<field name="unitPriceGBP" uuid="F0030010000000000000000000000000" type="6" id="10"/>
+		<field name="isFrozen" uuid="F0030011000000000000000000000000" type="1" id="11"/>
+		<field name="createdOn" uuid="F0030012000000000000000000000000" type="8" id="12"/>
+		<field name="notes" uuid="F0030013000000000000000000000000" type="14" id="13"/>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+	</table>
+	<table name="BomItems" uuid="A0040000000000000000000000000000" id="4">
+		<field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="specRevisionID" uuid="F0040002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="itemCode" uuid="F0040003000000000000000000000000" type="10" limiting_length="48" id="3"/>
+		<field name="itemLabel" uuid="F0040004000000000000000000000000" type="10" limiting_length="160" id="4"/>
+		<field name="materialKind" uuid="F0040005000000000000000000000000" type="10" limiting_length="32" id="5"/>
+		<field name="qtyPerUnit" uuid="F0040006000000000000000000000000" type="6" id="6"/>
+		<field name="unitName" uuid="F0040007000000000000000000000000" type="10" limiting_length="24" id="7"/>
+		<field name="unitCostGBP" uuid="F0040008000000000000000000000000" type="6" id="8"/>
+		<field name="wastagePct" uuid="F0040009000000000000000000000000" type="6" id="9"/>
+		<primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+	</table>
+	<table name="RouteOps" uuid="A0050000000000000000000000000000" id="5">
+		<field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="specRevisionID" uuid="F0050002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="seqNo" uuid="F0050003000000000000000000000000" type="4" id="3"/>
+		<field name="stageName" uuid="F0050004000000000000000000000000" type="10" limiting_length="32" id="4"/>
+		<field name="opName" uuid="F0050005000000000000000000000000" type="10" limiting_length="120" id="5"/>
+		<field name="stdMinutes" uuid="F0050006000000000000000000000000" type="6" id="6"/>
+		<field name="isMandatory" uuid="F0050007000000000000000000000000" type="1" id="7"/>
+		<field name="checkRequired" uuid="F0050008000000000000000000000000" type="1" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
+	</table>
+	<table name="DyeLots" uuid="A0060000000000000000000000000000" id="6">
+		<field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="lotCode" uuid="F0060002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
+		<field name="productID" uuid="F0060003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="shadeName" uuid="F0060004000000000000000000000000" type="10" limiting_length="80" id="4"/>
+		<field name="shadeHex" uuid="F0060005000000000000000000000000" type="10" limiting_length="16" id="5"/>
+		<field name="supplierName" uuid="F0060006000000000000000000000000" type="10" limiting_length="120" id="6"/>
+		<field name="dyedOn" uuid="F0060007000000000000000000000000" type="8" id="7"/>
+		<field name="deltaE" uuid="F0060008000000000000000000000000" type="6" id="8"/>
+		<field name="notes" uuid="F0060009000000000000000000000000" type="14" id="9"/>
+		<primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
+	</table>
+	<table name="FabricRolls" uuid="A0070000000000000000000000000000" id="7">
+		<field name="ID" uuid="F0070001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="rollCode" uuid="F0070002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
+		<field name="productID" uuid="F0070003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="dyeLotID" uuid="F0070004000000000000000000000000" type="4" not_null="true" id="4"/>
+		<field name="supplierLot" uuid="F0070005000000000000000000000000" type="10" limiting_length="64" id="5"/>
+		<field name="shadeCode" uuid="F0070006000000000000000000000000" type="10" limiting_length="48" id="6"/>
+		<field name="widthCm" uuid="F0070007000000000000000000000000" type="6" id="7"/>
+		<field name="originalLengthM" uuid="F0070008000000000000000000000000" type="6" id="8"/>
+		<field name="rackLocation" uuid="F0070009000000000000000000000000" type="10" limiting_length="48" id="9"/>
+		<field name="inspectionState" uuid="F0070010000000000000000000000000" type="10" limiting_length="32" id="10"/>
+		<field name="rollState" uuid="F0070011000000000000000000000000" type="10" limiting_length="32" id="11"/>
+		<field name="receivedOn" uuid="F0070012000000000000000000000000" type="8" id="12"/>
+		<field name="unitCostPerM" uuid="F0070013000000000000000000000000" type="6" id="13"/>
+		<field name="notes" uuid="F0070014000000000000000000000000" type="14" id="14"/>
+		<primary_key field_name="ID" field_uuid="F0070001000000000000000000000000"/>
+	</table>
+	<table name="RollMovements" uuid="A0080000000000000000000000000000" id="8">
+		<field name="ID" uuid="F0080001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fabricRollID" uuid="F0080002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="orderID" uuid="F0080003000000000000000000000000" type="4" id="3"/>
+		<field name="movementKind" uuid="F0080004000000000000000000000000" type="10" limiting_length="32" not_null="true" id="4"/>
+		<field name="lengthDeltaM" uuid="F0080005000000000000000000000000" type="6" not_null="true" id="5"/>
+		<field name="occurredOn" uuid="F0080006000000000000000000000000" type="8" id="6"/>
+		<field name="actorName" uuid="F0080007000000000000000000000000" type="10" limiting_length="80" id="7"/>
+		<field name="referenceCode" uuid="F0080008000000000000000000000000" type="10" limiting_length="64" id="8"/>
+		<field name="reasonText" uuid="F0080009000000000000000000000000" type="14" id="9"/>
+		<field name="idempotencyKey" uuid="F0080010000000000000000000000000" type="10" limiting_length="120" unique="true" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0080001000000000000000000000000"/>
+	</table>
+	<table name="Quotations" uuid="A0090000000000000000000000000000" id="9">
+		<field name="ID" uuid="F0090001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="quoteNumber" uuid="F0090002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
+		<field name="customerID" uuid="F0090003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="quoteState" uuid="F0090004000000000000000000000000" type="10" limiting_length="24" id="4"/>
+		<field name="currencyCode" uuid="F0090005000000000000000000000000" type="10" limiting_length="8" id="5"/>
+		<field name="fxRateUsed" uuid="F0090006000000000000000000000000" type="6" id="6"/>
+		<field name="fxSource" uuid="F0090007000000000000000000000000" type="10" limiting_length="64" id="7"/>
+		<field name="quoteDate" uuid="F0090008000000000000000000000000" type="8" id="8"/>
+		<field name="validUntil" uuid="F0090009000000000000000000000000" type="8" id="9"/>
+		<field name="leadWorkingDays" uuid="F0090010000000000000000000000000" type="4" id="10"/>
+		<field name="estimatedDelivery" uuid="F0090011000000000000000000000000" type="8" id="11"/>
+		<field name="subtotalGBP" uuid="F0090012000000000000000000000000" type="6" id="12"/>
+		<field name="totalForeign" uuid="F0090013000000000000000000000000" type="6" id="13"/>
+		<field name="notes" uuid="F0090014000000000000000000000000" type="14" id="14"/>
+		<field name="idempotencyKey" uuid="F0090015000000000000000000000000" type="10" limiting_length="120" unique="true" id="15"/>
+		<primary_key field_name="ID" field_uuid="F0090001000000000000000000000000"/>
+	</table>
+	<table name="QuoteLines" uuid="A0100000000000000000000000000000" id="10">
+		<field name="ID" uuid="F0100001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="quotationID" uuid="F0100002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="specRevisionID" uuid="F0100003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="lineNo" uuid="F0100004000000000000000000000000" type="4" id="4"/>
+		<field name="descriptionText" uuid="F0100005000000000000000000000000" type="10" limiting_length="200" id="5"/>
+		<field name="qty" uuid="F0100006000000000000000000000000" type="6" id="6"/>
+		<field name="unitMaterialGBP" uuid="F0100007000000000000000000000000" type="6" id="7"/>
+		<field name="unitLabourGBP" uuid="F0100008000000000000000000000000" type="6" id="8"/>
+		<field name="unitPriceGBP" uuid="F0100009000000000000000000000000" type="6" id="9"/>
+		<field name="lineTotalGBP" uuid="F0100010000000000000000000000000" type="6" id="10"/>
+		<field name="optionsText" uuid="F0100011000000000000000000000000" type="14" id="11"/>
+		<primary_key field_name="ID" field_uuid="F0100001000000000000000000000000"/>
+	</table>
+	<table name="ProductionOrders" uuid="A0110000000000000000000000000000" id="11">
+		<field name="ID" uuid="F0110001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="orderNumber" uuid="F0110002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
+		<field name="quotationID" uuid="F0110003000000000000000000000000" type="4" id="3"/>
+		<field name="customerID" uuid="F0110004000000000000000000000000" type="4" not_null="true" id="4"/>
+		<field name="specRevisionID" uuid="F0110005000000000000000000000000" type="4" not_null="true" id="5"/>
+		<field name="orderStage" uuid="F0110006000000000000000000000000" type="10" limiting_length="24" id="6"/>
+		<field name="priority" uuid="F0110007000000000000000000000000" type="10" limiting_length="24" id="7"/>
+		<field name="orderedQty" uuid="F0110008000000000000000000000000" type="6" id="8"/>
+		<field name="completedQty" uuid="F0110009000000000000000000000000" type="6" id="9"/>
+		<field name="reworkQty" uuid="F0110010000000000000000000000000" type="6" id="10"/>
+		<field name="scrapQty" uuid="F0110011000000000000000000000000" type="6" id="11"/>
+		<field name="acceptedQty" uuid="F0110012000000000000000000000000" type="6" id="12"/>
+		<field name="dispatchedQty" uuid="F0110013000000000000000000000000" type="6" id="13"/>
+		<field name="dueOn" uuid="F0110014000000000000000000000000" type="8" id="14"/>
+		<field name="releasedOn" uuid="F0110015000000000000000000000000" type="8" id="15"/>
+		<field name="dispatchedOn" uuid="F0110016000000000000000000000000" type="8" id="16"/>
+		<field name="specSnapshot" uuid="F0110017000000000000000000000000" type="21" id="17"/>
+		<field name="notes" uuid="F0110018000000000000000000000000" type="14" id="18"/>
+		<field name="idempotencyKey" uuid="F0110019000000000000000000000000" type="10" limiting_length="120" unique="true" id="19"/>
+		<primary_key field_name="ID" field_uuid="F0110001000000000000000000000000"/>
+	</table>
+	<table name="RollReservations" uuid="A0120000000000000000000000000000" id="12">
+		<field name="ID" uuid="F0120001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="orderID" uuid="F0120002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="fabricRollID" uuid="F0120003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="reservedLengthM" uuid="F0120004000000000000000000000000" type="6" not_null="true" id="4"/>
+		<field name="resState" uuid="F0120005000000000000000000000000" type="10" limiting_length="24" id="5"/>
+		<field name="createdOn" uuid="F0120006000000000000000000000000" type="8" id="6"/>
+		<field name="releasedOn" uuid="F0120007000000000000000000000000" type="8" id="7"/>
+		<field name="actorName" uuid="F0120008000000000000000000000000" type="10" limiting_length="80" id="8"/>
+		<field name="notes" uuid="F0120009000000000000000000000000" type="14" id="9"/>
+		<primary_key field_name="ID" field_uuid="F0120001000000000000000000000000"/>
+	</table>
+	<table name="Concessions" uuid="A0130000000000000000000000000000" id="13">
+		<field name="ID" uuid="F0130001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="concessionCode" uuid="F0130002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
+		<field name="orderID" uuid="F0130003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="concessionKind" uuid="F0130004000000000000000000000000" type="10" limiting_length="48" id="4"/>
+		<field name="dyeLotCodes" uuid="F0130005000000000000000000000000" type="10" limiting_length="160" id="5"/>
+		<field name="summaryText" uuid="F0130006000000000000000000000000" type="14" id="6"/>
+		<field name="rationaleText" uuid="F0130007000000000000000000000000" type="14" id="7"/>
+		<field name="concessionState" uuid="F0130008000000000000000000000000" type="10" limiting_length="24" id="8"/>
+		<field name="requestedBy" uuid="F0130009000000000000000000000000" type="10" limiting_length="80" id="9"/>
+		<field name="requestedOn" uuid="F0130010000000000000000000000000" type="8" id="10"/>
+		<field name="approvedBy" uuid="F0130011000000000000000000000000" type="10" limiting_length="80" id="11"/>
+		<field name="approvedOn" uuid="F0130012000000000000000000000000" type="8" id="12"/>
+		<primary_key field_name="ID" field_uuid="F0130001000000000000000000000000"/>
+	</table>
+	<table name="CuttingPlans" uuid="A0140000000000000000000000000000" id="14">
+		<field name="ID" uuid="F0140001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="planCode" uuid="F0140002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
+		<field name="orderID" uuid="F0140003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="versionNo" uuid="F0140004000000000000000000000000" type="4" id="4"/>
+		<field name="planState" uuid="F0140005000000000000000000000000" type="10" limiting_length="24" id="5"/>
+		<field name="requiredNetM" uuid="F0140006000000000000000000000000" type="6" id="6"/>
+		<field name="plannedGrossM" uuid="F0140007000000000000000000000000" type="6" id="7"/>
+		<field name="trimAllowanceM" uuid="F0140008000000000000000000000000" type="6" id="8"/>
+		<field name="expectedYieldPct" uuid="F0140009000000000000000000000000" type="6" id="9"/>
+		<field name="expectedOffcutM" uuid="F0140010000000000000000000000000" type="6" id="10"/>
+		<field name="expectedWastePct" uuid="F0140011000000000000000000000000" type="6" id="11"/>
+		<field name="actualConsumedM" uuid="F0140012000000000000000000000000" type="6" id="12"/>
+		<field name="actualRemnantM" uuid="F0140013000000000000000000000000" type="6" id="13"/>
+		<field name="hasLotMix" uuid="F0140014000000000000000000000000" type="1" id="14"/>
+		<field name="concessionID" uuid="F0140015000000000000000000000000" type="4" id="15"/>
+		<field name="releasedOn" uuid="F0140016000000000000000000000000" type="8" id="16"/>
+		<field name="completedOn" uuid="F0140017000000000000000000000000" type="8" id="17"/>
+		<field name="notes" uuid="F0140018000000000000000000000000" type="14" id="18"/>
+		<primary_key field_name="ID" field_uuid="F0140001000000000000000000000000"/>
+	</table>
+	<table name="CuttingLines" uuid="A0150000000000000000000000000000" id="15">
+		<field name="ID" uuid="F0150001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="cuttingPlanID" uuid="F0150002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="fabricRollID" uuid="F0150003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="plannedCutM" uuid="F0150004000000000000000000000000" type="6" id="4"/>
+		<field name="actualCutM" uuid="F0150005000000000000000000000000" type="6" id="5"/>
+		<field name="remnantM" uuid="F0150006000000000000000000000000" type="6" id="6"/>
+		<field name="wasteM" uuid="F0150007000000000000000000000000" type="6" id="7"/>
+		<field name="dyeLotCode" uuid="F0150008000000000000000000000000" type="10" limiting_length="48" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0150001000000000000000000000000"/>
+	</table>
+	<table name="OrderOperations" uuid="A0160000000000000000000000000000" id="16">
+		<field name="ID" uuid="F0160001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="orderID" uuid="F0160002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="seqNo" uuid="F0160003000000000000000000000000" type="4" id="3"/>
+		<field name="stageName" uuid="F0160004000000000000000000000000" type="10" limiting_length="32" id="4"/>
+		<field name="opName" uuid="F0160005000000000000000000000000" type="10" limiting_length="120" id="5"/>
+		<field name="isMandatory" uuid="F0160006000000000000000000000000" type="1" id="6"/>
+		<field name="checkRequired" uuid="F0160007000000000000000000000000" type="1" id="7"/>
+		<field name="opState" uuid="F0160008000000000000000000000000" type="10" limiting_length="24" id="8"/>
+		<field name="qtyCompleted" uuid="F0160009000000000000000000000000" type="6" id="9"/>
+		<field name="qtyRework" uuid="F0160010000000000000000000000000" type="6" id="10"/>
+		<field name="qtyScrap" uuid="F0160011000000000000000000000000" type="6" id="11"/>
+		<field name="operatorName" uuid="F0160012000000000000000000000000" type="10" limiting_length="80" id="12"/>
+		<field name="completedOn" uuid="F0160013000000000000000000000000" type="8" id="13"/>
+		<field name="notes" uuid="F0160014000000000000000000000000" type="14" id="14"/>
+		<primary_key field_name="ID" field_uuid="F0160001000000000000000000000000"/>
+	</table>
+	<table name="QualityEvents" uuid="A0170000000000000000000000000000" id="17">
+		<field name="ID" uuid="F0170001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="orderID" uuid="F0170002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="orderOpID" uuid="F0170003000000000000000000000000" type="4" id="3"/>
+		<field name="eventKind" uuid="F0170004000000000000000000000000" type="10" limiting_length="32" id="4"/>
+		<field name="severity" uuid="F0170005000000000000000000000000" type="10" limiting_length="24" id="5"/>
+		<field name="defectQty" uuid="F0170006000000000000000000000000" type="6" id="6"/>
+		<field name="reworkQty" uuid="F0170007000000000000000000000000" type="6" id="7"/>
+		<field name="scrapQty" uuid="F0170008000000000000000000000000" type="6" id="8"/>
+		<field name="reasonCode" uuid="F0170009000000000000000000000000" type="10" limiting_length="48" id="9"/>
+		<field name="detailText" uuid="F0170010000000000000000000000000" type="14" id="10"/>
+		<field name="inspectorName" uuid="F0170011000000000000000000000000" type="10" limiting_length="80" id="11"/>
+		<field name="recordedOn" uuid="F0170012000000000000000000000000" type="8" id="12"/>
+		<field name="resolvedFlag" uuid="F0170013000000000000000000000000" type="1" id="13"/>
+		<primary_key field_name="ID" field_uuid="F0170001000000000000000000000000"/>
+	</table>
+	<table name="DispatchNotes" uuid="A0180000000000000000000000000000" id="18">
+		<field name="ID" uuid="F0180001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="dispatchNumber" uuid="F0180002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
+		<field name="orderID" uuid="F0180003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="dispatchState" uuid="F0180004000000000000000000000000" type="10" limiting_length="24" id="4"/>
+		<field name="qtyShipped" uuid="F0180005000000000000000000000000" type="6" id="5"/>
+		<field name="carrierName" uuid="F0180006000000000000000000000000" type="10" limiting_length="80" id="6"/>
+		<field name="trackingRef" uuid="F0180007000000000000000000000000" type="10" limiting_length="80" id="7"/>
+		<field name="shippedOn" uuid="F0180008000000000000000000000000" type="8" id="8"/>
+		<field name="recipientText" uuid="F0180009000000000000000000000000" type="14" id="9"/>
+		<field name="notes" uuid="F0180010000000000000000000000000" type="14" id="10"/>
+		<field name="idempotencyKey" uuid="F0180011000000000000000000000000" type="10" limiting_length="120" unique="true" id="11"/>
+		<primary_key field_name="ID" field_uuid="F0180001000000000000000000000000"/>
+	</table>
+	<table name="IssuedDocuments" uuid="A0190000000000000000000000000000" id="19">
+		<field name="ID" uuid="F0190001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="docNumber" uuid="F0190002000000000000000000000000" type="10" limiting_length="48" unique="true" not_null="true" id="2"/>
+		<field name="docKind" uuid="F0190003000000000000000000000000" type="10" limiting_length="32" id="3"/>
+		<field name="versionNo" uuid="F0190004000000000000000000000000" type="4" id="4"/>
+		<field name="orderID" uuid="F0190005000000000000000000000000" type="4" id="5"/>
+		<field name="quotationID" uuid="F0190006000000000000000000000000" type="4" id="6"/>
+		<field name="issuedOn" uuid="F0190007000000000000000000000000" type="8" id="7"/>
+		<field name="issuedBy" uuid="F0190008000000000000000000000000" type="10" limiting_length="80" id="8"/>
+		<field name="pdfPath" uuid="F0190009000000000000000000000000" type="14" id="9"/>
+		<field name="payloadSnapshot" uuid="F0190010000000000000000000000000" type="21" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0190001000000000000000000000000"/>
+	</table>
+	<table name="ExternalCache" uuid="A0200000000000000000000000000000" id="20">
+		<field name="ID" uuid="F0200001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="cacheKey" uuid="F0200002000000000000000000000000" type="10" limiting_length="160" unique="true" not_null="true" id="2"/>
+		<field name="providerName" uuid="F0200003000000000000000000000000" type="10" limiting_length="48" id="3"/>
+		<field name="endpointUrl" uuid="F0200004000000000000000000000000" type="14" id="4"/>
+		<field name="httpStatus" uuid="F0200005000000000000000000000000" type="4" id="5"/>
+		<field name="fetchedAt" uuid="F0200006000000000000000000000000" type="10" limiting_length="40" id="6"/>
+		<field name="expiresAt" uuid="F0200007000000000000000000000000" type="10" limiting_length="40" id="7"/>
+		<field name="payloadJson" uuid="F0200008000000000000000000000000" type="21" id="8"/>
+		<field name="provenanceNote" uuid="F0200009000000000000000000000000" type="10" limiting_length="64" id="9"/>
+		<primary_key field_name="ID" field_uuid="F0200001000000000000000000000000"/>
+	</table>
+	<table name="AuditLogs" uuid="A0210000000000000000000000000000" id="21">
+		<field name="ID" uuid="F0210001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="entityName" uuid="F0210002000000000000000000000000" type="10" limiting_length="48" id="2"/>
+		<field name="entityID" uuid="F0210003000000000000000000000000" type="4" id="3"/>
+		<field name="actionName" uuid="F0210004000000000000000000000000" type="10" limiting_length="64" id="4"/>
+		<field name="actorName" uuid="F0210005000000000000000000000000" type="10" limiting_length="80" id="5"/>
+		<field name="occurredAt" uuid="F0210006000000000000000000000000" type="10" limiting_length="40" id="6"/>
+		<field name="detailText" uuid="F0210007000000000000000000000000" type="14" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0210001000000000000000000000000"/>
+	</table>
+	<relation uuid="D0010000000000000000000000000000" name_Nto1="product" name_1toN="revisions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0030002000000000000000000000000" name="productID">
+				<table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Products"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0020000000000000000000000000000" name_Nto1="specRevision" name_1toN="bomItems" state="1" integrity="delete">
+		<related_field kind="source">
+			<field_ref uuid="F0040002000000000000000000000000" name="specRevisionID">
+				<table_ref uuid="A0040000000000000000000000000000" name="BomItems"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0030000000000000000000000000000" name_Nto1="specRevision" name_1toN="routeOps" state="1" integrity="delete">
+		<related_field kind="source">
+			<field_ref uuid="F0050002000000000000000000000000" name="specRevisionID">
+				<table_ref uuid="A0050000000000000000000000000000" name="RouteOps"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0040000000000000000000000000000" name_Nto1="product" name_1toN="dyeLots" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0060003000000000000000000000000" name="productID">
+				<table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Products"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0050000000000000000000000000000" name_Nto1="product" name_1toN="rolls" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0070003000000000000000000000000" name="productID">
+				<table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Products"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0060000000000000000000000000000" name_Nto1="dyeLot" name_1toN="rolls" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0070004000000000000000000000000" name="dyeLotID">
+				<table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0060001000000000000000000000000" name="ID">
+				<table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0070000000000000000000000000000" name_Nto1="fabricRoll" name_1toN="movements" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0080002000000000000000000000000" name="fabricRollID">
+				<table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0070001000000000000000000000000" name="ID">
+				<table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0080000000000000000000000000000" name_Nto1="order" name_1toN="rollMovements" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0080003000000000000000000000000" name="orderID">
+				<table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0110001000000000000000000000000" name="ID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0090000000000000000000000000000" name_Nto1="customer" name_1toN="quotations" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0090003000000000000000000000000" name="customerID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0100000000000000000000000000000" name_Nto1="quotation" name_1toN="lines" state="1" integrity="delete">
+		<related_field kind="source">
+			<field_ref uuid="F0100002000000000000000000000000" name="quotationID">
+				<table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0090001000000000000000000000000" name="ID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0110000000000000000000000000000" name_Nto1="specRevision" name_1toN="quoteLines" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0100003000000000000000000000000" name="specRevisionID">
+				<table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0120000000000000000000000000000" name_Nto1="quotation" name_1toN="orders" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0110003000000000000000000000000" name="quotationID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0090001000000000000000000000000" name="ID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0130000000000000000000000000000" name_Nto1="customer" name_1toN="orders" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0110004000000000000000000000000" name="customerID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0140000000000000000000000000000" name_Nto1="specRevision" name_1toN="orders" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0110005000000000000000000000000" name="specRevisionID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0150000000000000000000000000000" name_Nto1="order" name_1toN="reservations" state="1" integrity="delete">
+		<related_field kind="source">
+			<field_ref uuid="F0120002000000000000000000000000" name="orderID">
+				<table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0110001000000000000000000000000" name="ID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0160000000000000000000000000000" name_Nto1="fabricRoll" name_1toN="reservations" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0120003000000000000000000000000" name="fabricRollID">
+				<table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0070001000000000000000000000000" name="ID">
+				<table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0170000000000000000000000000000" name_Nto1="order" name_1toN="concessions" state="1" integrity="delete">
+		<related_field kind="source">
+			<field_ref uuid="F0130003000000000000000000000000" name="orderID">
+				<table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0110001000000000000000000000000" name="ID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0180000000000000000000000000000" name_Nto1="order" name_1toN="cuttingPlans" state="1" integrity="delete">
+		<related_field kind="source">
+			<field_ref uuid="F0140003000000000000000000000000" name="orderID">
+				<table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0110001000000000000000000000000" name="ID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0190000000000000000000000000000" name_Nto1="concession" name_1toN="cuttingPlans" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0140015000000000000000000000000" name="concessionID">
+				<table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0130001000000000000000000000000" name="ID">
+				<table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0200000000000000000000000000000" name_Nto1="cuttingPlan" name_1toN="lines" state="1" integrity="delete">
+		<related_field kind="source">
+			<field_ref uuid="F0150002000000000000000000000000" name="cuttingPlanID">
+				<table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0140001000000000000000000000000" name="ID">
+				<table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0210000000000000000000000000000" name_Nto1="fabricRoll" name_1toN="cuttingLines" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0150003000000000000000000000000" name="fabricRollID">
+				<table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0070001000000000000000000000000" name="ID">
+				<table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0220000000000000000000000000000" name_Nto1="order" name_1toN="operations" state="1" integrity="delete">
+		<related_field kind="source">
+			<field_ref uuid="F0160002000000000000000000000000" name="orderID">
+				<table_ref uuid="A0160000000000000000000000000000" name="OrderOperations"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0110001000000000000000000000000" name="ID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0230000000000000000000000000000" name_Nto1="order" name_1toN="qualityEvents" state="1" integrity="delete">
+		<related_field kind="source">
+			<field_ref uuid="F0170002000000000000000000000000" name="orderID">
+				<table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0110001000000000000000000000000" name="ID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0240000000000000000000000000000" name_Nto1="orderOp" name_1toN="qualityEvents" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0170003000000000000000000000000" name="orderOpID">
+				<table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0160001000000000000000000000000" name="ID">
+				<table_ref uuid="A0160000000000000000000000000000" name="OrderOperations"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0250000000000000000000000000000" name_Nto1="order" name_1toN="dispatchNotes" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0180003000000000000000000000000" name="orderID">
+				<table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0110001000000000000000000000000" name="ID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0260000000000000000000000000000" name_Nto1="order" name_1toN="documents" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0190005000000000000000000000000" name="orderID">
+				<table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0110001000000000000000000000000" name="ID">
+				<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0270000000000000000000000000000" name_Nto1="quotation" name_1toN="documents" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0190006000000000000000000000000" name="quotationID">
+				<table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0090001000000000000000000000000" name="ID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0010002000000000000000000000000" type="7">
+		<field_ref uuid="F0010002000000000000000000000000" name="customerCode">
+			<table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Products"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020002000000000000000000000000" type="7">
+		<field_ref uuid="F0020002000000000000000000000000" name="sku">
+			<table_ref uuid="A0020000000000000000000000000000" name="Products"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0030002000000000000000000000000" type="3">
+		<field_ref uuid="F0030002000000000000000000000000" name="productID">
+			<table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030004000000000000000000000000" type="7">
+		<field_ref uuid="F0030004000000000000000000000000" name="revCode">
+			<table_ref uuid="A0030000000000000000000000000000" name="SpecRevisions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
+		<field_ref uuid="F0040001000000000000000000000000" name="ID">
+			<table_ref uuid="A0040000000000000000000000000000" name="BomItems"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0040002000000000000000000000000" type="3">
+		<field_ref uuid="F0040002000000000000000000000000" name="specRevisionID">
+			<table_ref uuid="A0040000000000000000000000000000" name="BomItems"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="7">
+		<field_ref uuid="F0050001000000000000000000000000" name="ID">
+			<table_ref uuid="A0050000000000000000000000000000" name="RouteOps"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050002000000000000000000000000" type="3">
+		<field_ref uuid="F0050002000000000000000000000000" name="specRevisionID">
+			<table_ref uuid="A0050000000000000000000000000000" name="RouteOps"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7">
+		<field_ref uuid="F0060001000000000000000000000000" name="ID">
+			<table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0060002000000000000000000000000" type="7">
+		<field_ref uuid="F0060002000000000000000000000000" name="lotCode">
+			<table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0060003000000000000000000000000" type="3">
+		<field_ref uuid="F0060003000000000000000000000000" name="productID">
+			<table_ref uuid="A0060000000000000000000000000000" name="DyeLots"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0070001000000000000000000000000" type="7">
+		<field_ref uuid="F0070001000000000000000000000000" name="ID">
+			<table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0070002000000000000000000000000" type="7">
+		<field_ref uuid="F0070002000000000000000000000000" name="rollCode">
+			<table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0070003000000000000000000000000" type="3">
+		<field_ref uuid="F0070003000000000000000000000000" name="productID">
+			<table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0070004000000000000000000000000" type="3">
+		<field_ref uuid="F0070004000000000000000000000000" name="dyeLotID">
+			<table_ref uuid="A0070000000000000000000000000000" name="FabricRolls"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0080001000000000000000000000000" type="7">
+		<field_ref uuid="F0080001000000000000000000000000" name="ID">
+			<table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080002000000000000000000000000" type="3">
+		<field_ref uuid="F0080002000000000000000000000000" name="fabricRollID">
+			<table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080003000000000000000000000000" type="3">
+		<field_ref uuid="F0080003000000000000000000000000" name="orderID">
+			<table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0080010000000000000000000000000" type="7">
+		<field_ref uuid="F0080010000000000000000000000000" name="idempotencyKey">
+			<table_ref uuid="A0080000000000000000000000000000" name="RollMovements"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0090001000000000000000000000000" type="7">
+		<field_ref uuid="F0090001000000000000000000000000" name="ID">
+			<table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0090002000000000000000000000000" type="7">
+		<field_ref uuid="F0090002000000000000000000000000" name="quoteNumber">
+			<table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0090003000000000000000000000000" type="3">
+		<field_ref uuid="F0090003000000000000000000000000" name="customerID">
+			<table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0090015000000000000000000000000" type="7">
+		<field_ref uuid="F0090015000000000000000000000000" name="idempotencyKey">
+			<table_ref uuid="A0090000000000000000000000000000" name="Quotations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0100001000000000000000000000000" type="7">
+		<field_ref uuid="F0100001000000000000000000000000" name="ID">
+			<table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100002000000000000000000000000" type="3">
+		<field_ref uuid="F0100002000000000000000000000000" name="quotationID">
+			<table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100003000000000000000000000000" type="3">
+		<field_ref uuid="F0100003000000000000000000000000" name="specRevisionID">
+			<table_ref uuid="A0100000000000000000000000000000" name="QuoteLines"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0110001000000000000000000000000" type="7">
+		<field_ref uuid="F0110001000000000000000000000000" name="ID">
+			<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0110002000000000000000000000000" type="7">
+		<field_ref uuid="F0110002000000000000000000000000" name="orderNumber">
+			<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0110003000000000000000000000000" type="3">
+		<field_ref uuid="F0110003000000000000000000000000" name="quotationID">
+			<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0110004000000000000000000000000" type="3">
+		<field_ref uuid="F0110004000000000000000000000000" name="customerID">
+			<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0110005000000000000000000000000" type="3">
+		<field_ref uuid="F0110005000000000000000000000000" name="specRevisionID">
+			<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0110019000000000000000000000000" type="7">
+		<field_ref uuid="F0110019000000000000000000000000" name="idempotencyKey">
+			<table_ref uuid="A0110000000000000000000000000000" name="ProductionOrders"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0120001000000000000000000000000" type="7">
+		<field_ref uuid="F0120001000000000000000000000000" name="ID">
+			<table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0120002000000000000000000000000" type="3">
+		<field_ref uuid="F0120002000000000000000000000000" name="orderID">
+			<table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0120003000000000000000000000000" type="3">
+		<field_ref uuid="F0120003000000000000000000000000" name="fabricRollID">
+			<table_ref uuid="A0120000000000000000000000000000" name="RollReservations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0130001000000000000000000000000" type="7">
+		<field_ref uuid="F0130001000000000000000000000000" name="ID">
+			<table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0130002000000000000000000000000" type="7">
+		<field_ref uuid="F0130002000000000000000000000000" name="concessionCode">
+			<table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0130003000000000000000000000000" type="3">
+		<field_ref uuid="F0130003000000000000000000000000" name="orderID">
+			<table_ref uuid="A0130000000000000000000000000000" name="Concessions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0140001000000000000000000000000" type="7">
+		<field_ref uuid="F0140001000000000000000000000000" name="ID">
+			<table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0140002000000000000000000000000" type="7">
+		<field_ref uuid="F0140002000000000000000000000000" name="planCode">
+			<table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0140003000000000000000000000000" type="3">
+		<field_ref uuid="F0140003000000000000000000000000" name="orderID">
+			<table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0140015000000000000000000000000" type="3">
+		<field_ref uuid="F0140015000000000000000000000000" name="concessionID">
+			<table_ref uuid="A0140000000000000000000000000000" name="CuttingPlans"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0150001000000000000000000000000" type="7">
+		<field_ref uuid="F0150001000000000000000000000000" name="ID">
+			<table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0150002000000000000000000000000" type="3">
+		<field_ref uuid="F0150002000000000000000000000000" name="cuttingPlanID">
+			<table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0150003000000000000000000000000" type="3">
+		<field_ref uuid="F0150003000000000000000000000000" name="fabricRollID">
+			<table_ref uuid="A0150000000000000000000000000000" name="CuttingLines"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0160001000000000000000000000000" type="7">
+		<field_ref uuid="F0160001000000000000000000000000" name="ID">
+			<table_ref uuid="A0160000000000000000000000000000" name="OrderOperations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0160002000000000000000000000000" type="3">
+		<field_ref uuid="F0160002000000000000000000000000" name="orderID">
+			<table_ref uuid="A0160000000000000000000000000000" name="OrderOperations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0170001000000000000000000000000" type="7">
+		<field_ref uuid="F0170001000000000000000000000000" name="ID">
+			<table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0170002000000000000000000000000" type="3">
+		<field_ref uuid="F0170002000000000000000000000000" name="orderID">
+			<table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0170003000000000000000000000000" type="3">
+		<field_ref uuid="F0170003000000000000000000000000" name="orderOpID">
+			<table_ref uuid="A0170000000000000000000000000000" name="QualityEvents"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0180001000000000000000000000000" type="7">
+		<field_ref uuid="F0180001000000000000000000000000" name="ID">
+			<table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0180002000000000000000000000000" type="7">
+		<field_ref uuid="F0180002000000000000000000000000" name="dispatchNumber">
+			<table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0180003000000000000000000000000" type="3">
+		<field_ref uuid="F0180003000000000000000000000000" name="orderID">
+			<table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0180011000000000000000000000000" type="7">
+		<field_ref uuid="F0180011000000000000000000000000" name="idempotencyKey">
+			<table_ref uuid="A0180000000000000000000000000000" name="DispatchNotes"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0190001000000000000000000000000" type="7">
+		<field_ref uuid="F0190001000000000000000000000000" name="ID">
+			<table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0190002000000000000000000000000" type="7">
+		<field_ref uuid="F0190002000000000000000000000000" name="docNumber">
+			<table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0190005000000000000000000000000" type="3">
+		<field_ref uuid="F0190005000000000000000000000000" name="orderID">
+			<table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0190006000000000000000000000000" type="3">
+		<field_ref uuid="F0190006000000000000000000000000" name="quotationID">
+			<table_ref uuid="A0190000000000000000000000000000" name="IssuedDocuments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0200001000000000000000000000000" type="7">
+		<field_ref uuid="F0200001000000000000000000000000" name="ID">
+			<table_ref uuid="A0200000000000000000000000000000" name="ExternalCache"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0200002000000000000000000000000" type="7">
+		<field_ref uuid="F0200002000000000000000000000000" name="cacheKey">
+			<table_ref uuid="A0200000000000000000000000000000" name="ExternalCache"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0210001000000000000000000000000" type="7">
+		<field_ref uuid="F0210001000000000000000000000000" name="ID">
+			<table_ref uuid="A0210000000000000000000000000000" name="AuditLogs"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0210003000000000000000000000000" type="3">
+		<field_ref uuid="F0210003000000000000000000000000" name="entityID">
+			<table_ref uuid="A0210000000000000000000000000000" name="AuditLogs"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
 </base>

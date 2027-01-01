@@ -1,11 +1,11 @@
 /* LoomLine — Atelier Workbench Stylesheet (4D 21.3 LTS) */
 
 @media (prefers-color-scheme: light) {
-	.surface-canvas { fill: #F5F0E8; stroke: none; }
-	.surface-rail { fill: #1D2939; stroke: none; }
-	.surface-card { fill: #FFFDFA; stroke: #DDD4C6; borderRadius: 8; }
-	.surface-warning { fill: #FBF1EC; stroke: #B85C38; borderRadius: 6; }
-	.surface-ok { fill: #EEF2EE; stroke: #6E7F6E; borderRadius: 6; }
+	.surface-canvas { fill: #F5F0E8; borderStyle: none; }
+	.surface-rail { fill: #1D2939; borderStyle: none; }
+	.surface-card { fill: #FFFDFA; stroke: #DDD4C6; borderStyle: solid; borderRadius: 8; }
+	.surface-warning { fill: #FBF1EC; stroke: #B85C38; borderStyle: solid; borderRadius: 6; }
+	.surface-ok { fill: #EEF2EE; stroke: #6E7F6E; borderStyle: solid; borderRadius: 6; }
 	.heading { stroke: #1D2939; fontSize: 20px; fontWeight: bold; }
 	.subheading { stroke: #4A5568; fontSize: 13px; fontWeight: bold; }
 	.body-text { stroke: #1D2939; fontSize: 12px; }
@@ -17,16 +17,16 @@
 	.badge-sage { fill: #6E7F6E; stroke: #FFFFFF; fontSize: 11px; fontWeight: bold; borderRadius: 4; textAlign: center; }
 	.badge-brass { fill: #C59B5F; stroke: #1D2939; fontSize: 11px; fontWeight: bold; borderRadius: 4; textAlign: center; }
 	.loom-list, listbox.loom-list { fill: #FFFDFA; alternateFill: #F7F3EC; stroke: #1D2939; fontSize: 12px; verticalAlign: middle; }
-	.btn-primary, button.btn-primary { fill: #B85C38; stroke: #FFFFFF; borderStyle: none; borderRadius: 6; fontSize: 12px; fontWeight: bold; textAlign: center; }
+	.btn-primary, button.btn-primary { fill: #B85C38; stroke: #1D2939; borderStyle: none; borderRadius: 6; fontSize: 12px; fontWeight: bold; textAlign: center; }
 	.btn-secondary, button.btn-secondary { fill: #E9E2D6; stroke: #1D2939; borderStyle: none; borderRadius: 6; fontSize: 12px; textAlign: center; }
 }
 
 @media (prefers-color-scheme: dark) {
-	.surface-canvas { fill: #121923; stroke: none; }
-	.surface-rail { fill: #0B1017; stroke: none; }
-	.surface-card { fill: #1D2939; stroke: #344054; borderRadius: 8; }
-	.surface-warning { fill: #3A221B; stroke: #D67A56; borderRadius: 6; }
-	.surface-ok { fill: #1E2A21; stroke: #8BA08B; borderRadius: 6; }
+	.surface-canvas { fill: #121923; borderStyle: none; }
+	.surface-rail { fill: #0B1017; borderStyle: none; }
+	.surface-card { fill: #1D2939; stroke: #344054; borderStyle: solid; borderRadius: 8; }
+	.surface-warning { fill: #3A221B; stroke: #D67A56; borderStyle: solid; borderRadius: 6; }
+	.surface-ok { fill: #1E2A21; stroke: #8BA08B; borderStyle: solid; borderRadius: 6; }
 	.heading { stroke: #F5F0E8; fontSize: 20px; fontWeight: bold; }
 	.subheading { stroke: #D0D5DD; fontSize: 13px; fontWeight: bold; }
 	.body-text { stroke: #F5F0E8; fontSize: 12px; }
@@ -38,6 +38,6 @@
 	.badge-sage { fill: #6E7F6E; stroke: #FFFFFF; fontSize: 11px; fontWeight: bold; borderRadius: 4; textAlign: center; }
 	.badge-brass { fill: #C59B5F; stroke: #1D2939; fontSize: 11px; fontWeight: bold; borderRadius: 4; textAlign: center; }
 	.loom-list, listbox.loom-list { fill: #1D2939; alternateFill: #243245; stroke: #F5F0E8; fontSize: 12px; verticalAlign: middle; }
-	.btn-primary, button.btn-primary { fill: #C96A44; stroke: #FFFFFF; borderStyle: none; borderRadius: 6; fontSize: 12px; fontWeight: bold; textAlign: center; }
+	.btn-primary, button.btn-primary { fill: #C96A44; stroke: #F5F0E8; borderStyle: none; borderRadius: 6; fontSize: 12px; fontWeight: bold; textAlign: center; }
 	.btn-secondary, button.btn-secondary { fill: #2A3648; stroke: #F5F0E8; borderStyle: none; borderRadius: 6; fontSize: 12px; textAlign: center; }
 }
